@@ -10,17 +10,17 @@ On Windows, always run Python through:
 .\.venv\python.exe
 ```
 
-Run tests with:
-
-```powershell
-.\.venv\python.exe -m pytest
-```
-
 Do not use the system `python`, a globally installed `pytest`, or
 `.\.venv\Scripts\python.exe`. The interpreter for this repository is located
 directly at `.venv\python.exe`.
 
-## Project Conventions
+## Required Reading
 
-Follow the project coding standards in `docs/coding-standards.md` and the
-project overview in `README.md`.
+Follow [Coding Standards](docs/coding-standards.md) when changing code. It is the
+source for development conventions, dependency boundaries, and
+[quality checks](docs/coding-standards.md#10-质量门禁).
+
+Read other documentation as needed:
+
+- [README](README.md): project scope, installation, usage, and build/release instructions.
+- [Roadmap](docs/roadmap.md): optional, unscheduled enhancements, not current capabilities or authorization to implement them.

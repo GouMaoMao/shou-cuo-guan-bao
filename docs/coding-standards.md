@@ -1,38 +1,33 @@
 # 手搓管报编码规范
 
-本规范用于统一项目代码风格和基本开发约定，以提高项目的可维护性和可扩展性。尚未确定的规则暂不作限制，待项目演进后再补充。
+本文集中维护开发约定和质量检查命令。安装与使用见 [README](../README.md)，未排期的增强候选见[路线图](roadmap.md)；候选方案不属于现行规范。
 
 ## 1. 技术基线
 
-- Python 版本统一为 Python 3.12。
+- 开发与静态检查以 Python 3.12 为基线；包元数据最低要求为 3.12，不代表已验证所有更高版本。
 - 数据处理统一使用 Polars；新增代码不得引入 Pandas DataFrame。
 - 参数解析应优先使用明确的类型校验和白名单规则；只有出现稳定、复用的模型需求时，再引入参数建模库。
 - 格式化和检查工具使用 Ruff、Pyright、pytest。
 - 文件编码统一使用 UTF-8。
 
-当前运行时依赖包括 Polars、openpyxl、Textual、Rich、Loguru 和 Arrow。源码直接导入的运行时包应在 `pyproject.toml` 明确声明；升级或替换依赖时须检查 Excel 文件兼容性及调度表达式兼容性。项目当前不使用 Pandas DataFrame。
+依赖声明以 `pyproject.toml` 为准。源码直接导入的运行时包应明确声明，不因其他包间接依赖它就移除声明；升级或替换依赖时须检查 Excel 文件兼容性及调度表达式兼容性。多条件映射表达式中暴露的 `arrow` 名称属于已发布配置的兼容接口，不应随意移除。
 
 ## 2. 目录职责
 
-- `utils/`：存放无业务含义、可复用的底层工具。
-- `service/`：存放面向调度表的业务处理函数，目前按功能模块组织。
-- `ui/`：存放用户界面相关代码。
-- `tests/`：存放测试代码。
+源码位于 `src/shou_cuo_guan_bao/`，按以下职责组织：
 
-项目依赖方向为：
+- `utils/`：无业务含义、可复用的数据处理、文件交互和调度工具。
+- `service/`：面向调度表的业务处理函数，可调用 `utils`，不得导入 `ui`。
+- `ui/`：用户界面，可调用 `service`，也可直接使用 `utils` 的读表和调度能力。
+- 根目录 `tests/unit/`、`tests/integration/`：分别组织单元测试与集成测试。
 
-```text
-ui -> service -> utils
-```
+静态依赖遵循由界面到业务再到底层工具的分层原则：`utils` 不得静态导入 `service` 或 `ui`，不在底层工具中加入具体业务依赖。
 
-- `utils` 不得导入 `service` 或 `ui`。
-- `service` 不得导入 `ui`。
-
-当前 UI 从 Excel 调度表读取 `order`、`function`、`params`、`enabled` 和可选的 `comments` 列；`function` 指向 `service` 中的步骤，`params` 使用 JSON 对象。不要将尚未实现的多工作表配置模型、服务门面或模板目录写成现有架构。
+运行时调度不等同于静态依赖：UI 调用 `utils/function_runner.py`，后者根据配置动态解析并执行包内函数，调度步骤应使用 `service` 函数。这是现有调度机制，不属于上述禁止的静态反向导入；架构检查应区分这两者。
 
 ## 3. 工具模块命名
 
-`utils` 目录下的文件统一使用以下前缀：
+`utils` 目录下新增工具文件使用以下前缀；现有调度器 `function_runner.py` 保留名称，不为满足前缀规则改名：
 
 - `io_`：外部交互工具，例如文件、数据库或接口交互。
 - `df_`：数据集处理工具，例如过滤、映射、合并和逆透视。
@@ -98,7 +93,7 @@ Docstring 应说明函数行为和重要约束，避免编写与代码含义完�
 示例：
 
 ```text
-tests/
+tests/unit/
     test_df_reshape.py
 
 TestUnpivotDf
@@ -108,7 +103,18 @@ test_unpivot_df_with_empty_dataframe
 
 ## 10. 质量门禁
 
-提交前运行 `pytest`、`ruff check .`、`ruff format --check .` 和 `pyright`。涉及输入转换、分摊或汇总时，应补充正常值、空值和非法值测试。
+完成 [README 中的开发环境安装](../README.md#本地开发)后，在仓库根目录使用项目解释器执行：
+
+```powershell
+.\.venv\python.exe -m pytest
+.\.venv\python.exe -m ruff check .
+.\.venv\python.exe -m ruff format --check .
+.\.venv\python.exe -m pyright
+```
+
+代码提交前应通过以上检查。Ruff 检查范围为仓库，Pyright 的显式范围为 `src` 和 `tests`，具体配置以 `pyproject.toml` 为准。涉及输入转换、分摊或汇总时，应补充正常值、空值和非法值测试。
+
+当前 Git 跟踪的测试仅有 `tests/unit/test_release.py`，忽略规则未放行其他业务测试；本地可能存在额外测试，但新克隆不会自动获得它们。验证时应说明实际测试范围，不能将本地测试通过视为仓库已交付完整业务覆盖。测试入库与 CI 建设属于[路线图候选](roadmap.md#4-架构测试与-ci)，不因本文说明而自动完成。
 
 ## 11. 规范维护
 

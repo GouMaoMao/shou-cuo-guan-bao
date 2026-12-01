@@ -3,6 +3,13 @@
 手搓管报是一款面向企业财务管理报表加工场景的本地数据处理工具。财务人员通过Excel参数表配置
 加工规则，即可将多个上游系统导出的数据自动处理成口径统一、可供分析的明细底表。
 
+## 文档导航
+
+- 使用与安装：本文；完整功能参数见[内置用户手册](src/shou_cuo_guan_bao/ui/user_guide.html)。
+- 开发规则与质量检查：[编码规范](docs/coding-standards.md)。
+- AI 工作约束与阅读入口：[AGENTS.md](AGENTS.md)。
+- 未排期的增强候选：[路线图](docs/roadmap.md)，不代表现有能力或实施承诺。
+
 ## 管报是怎样加工出来的
 
 一张管理报表从源系统数据到最终展示，通常会经历三个阶段：
@@ -57,9 +64,9 @@ Excel 参数表，工具便可按既定顺序自动执行。规则验证通过�
 - **减少重复操作**：一次配置读取、筛选、映射、汇总和输出步骤，以后按相同顺序重复运行。
 - **沉淀管理口径**：将科目归类、组织映射、字段标准化和分摊因子从临时公式转为配置文件。
 - **降低手工差错**：调度执行前检查必填列、步骤顺序和参数格式；某一步失败后立即停止，避免
--  带错继续加工。
+  带错继续加工。
 - **让过程更容易复核**：运行界面展示每一步的状态、耗时、输入输出行数和结果路径，日志可一键
--  复制，便于定位问题。
+  复制，便于定位问题。
 - **提高月结复用效率**：期间、路径或规则变化时，只需调整参数即可复用既有流程。
 - **数据留在本机**：工具可离线运行，业务数据无需上传到外部服务。
 
@@ -89,9 +96,11 @@ Excel 参数表，工具便可按既定顺序自动执行。规则验证通过�
 | 项目 | 要求 |
 | --- | --- |
 | 操作系统 | Windows 10 或 Windows 11 |
-| Python | 3.12 或更高版本，本项目以 3.12 为基准 |
+| Python | 最低要求 3.12；开发与静态检查以 3.12 为基线，建议使用该版本 |
 | 环境管理 | Miniconda 或 Anaconda |
 | 网络 | 首次安装依赖时需要，运行管报任务时不需要联网 |
+
+包元数据允许安装在更高 Python 版本上，但不代表这些版本均已验证。
 
 #### 1. 获取代码
 
@@ -178,6 +187,8 @@ comments: 筛选 2026 年 1 月实际明细
 5. 根据进度和日志检查每一步的 `START`、`DONE`、处理行数及输出路径。
 6. 执行完成后复核关键汇总数、差异结果和最终报表。
 
+预览会检查调度表结构和参数 JSON 格式，但不等于完整的函数路径、参数签名或业务规则预检；仍需以小样本实际运行验证。
+
 界面中的“使用说明”会打开随程序提供的完整用户手册，其中包含全部功能的参数、示例和常见
 问题；源码中的同一份手册位于 [src/shou_cuo_guan_bao/ui/user_guide.html](src/shou_cuo_guan_bao/ui/user_guide.html)。
 
@@ -208,18 +219,13 @@ comments: 筛选 2026 年 1 月实际明细
 | PyInstaller | 构建可分发的 Windows 目录版程序 |
 | pytest / Ruff / Pyright | 测试、代码检查和类型检查 |
 
-项目采用 `src` 布局和单向依赖：
-
-```text
-ui -> service -> utils
-```
+项目采用 `src` 布局：
 
 - `src/shou_cuo_guan_bao/ui`：调度界面和内置用户手册；
 - `src/shou_cuo_guan_bao/service`：面向财务场景的处理步骤；
-- `src/shou_cuo_guan_bao/utils`：通用 DataFrame、文件读写和调度执行工具；
-- `tests/unit`：底层工具与单项服务测试；
-- `tests/integration`：从输入文件到输出结果的集成测试；
-- `templates`：预留的参数模板目录。
+- `src/shou_cuo_guan_bao/utils`：通用 DataFrame、文件读写和调度执行工具。
+
+分层约束与运行时调度的区别见[编码规范](docs/coding-standards.md#2-目录职责)。
 
 ## 本地开发
 
@@ -229,16 +235,7 @@ ui -> service -> utils
 .\.venv\python.exe -m pip install -e ".[dev]"
 ```
 
-运行测试和质量检查：
-
-```powershell
-.\.venv\python.exe -m pytest
-.\.venv\python.exe -m ruff check .
-.\.venv\python.exe -m ruff format --check .
-.\.venv\python.exe -m pyright
-```
-
-项目编码约定见 [docs/coding-standards.md](docs/coding-standards.md)。
+开发时遵守[编码规范](docs/coding-standards.md)，完整验证命令集中维护在[质量门禁](docs/coding-standards.md#10-质量门禁)。该节同时说明测试的版本控制现状；本地额外测试不一定随仓库分发。
 
 ## 构建 Windows 程序
 
@@ -251,7 +248,7 @@ Windows 程序：
 .\.venv\python.exe scripts\release.py 0.2.0 --summary "feat: 用中文描述本次改动"
 ```
 
-版本号必须为高于当前版本的 `X.Y.Z`。脚本按以下顺序执行，任一步失败都会立即停止：
+版本号使用 `X.Y.Z`，正常发布应高于工作区当前版本。若上次发布只更新了工作区版本、尚未提交，可使用相同目标版本继续；此时目标版本必须高于 HEAD 中的版本，且版本文件相对 HEAD 有改动。脚本按以下顺序执行，任一步失败都会立即停止：
 
 1. 检查 Git 仓库、当前分支、当前版本与目标版本关系以及合并冲突；
 2. 更新 `src\shou_cuo_guan_bao\__init__.py` 中的 `__version__`；
@@ -260,16 +257,13 @@ Windows 程序：
 5. 暂存当前迭代的全部变更，以 `release v<版本号>: <摘要>` 提交并推送当前分支；
 6. 使用 PyInstaller 构建并确认 EXE 已生成。
 
-`--summary` 必填，类型前缀使用英文小写，例如 `feat`、`fix`、`style`；冒号后的改动摘要必须为中文。
-在 Copilot 中发布时，AI 会先根据待提交改动生成完整提交标题并请你确认；确认后才会执行发布。
-手动运行脚本时，请自行提供已确认的中文摘要。
+`--summary` 必填。项目的人工发布约定是使用英文小写类型前缀，例如 `feat`、`fix`、`style`，冒号后的改动摘要使用中文；脚本本身只校验摘要非空且为单行，不强制校验语言或类型前缀。手动运行时应自行确认摘要。
 
 脚本会暂存全部已跟踪和未跟踪文件，执行前请先用 `git status --short` 确认工作区只包含
 本次迭代应发布的内容。脚本不创建 Git 标签或 GitHub Release。构建成功后仍需分发完整的
 `dist\手搓管报-<版本号>` 目录，而不是只复制其中的 EXE。
 
-在 Copilot 中也可以调用项目技能 `release-fin-config-calc`。该技能会先检查待提交文件并在
-缺少版本号时询问，再确认提交摘要，然后调用同一发布脚本。
+在 Copilot 中也可以调用项目技能 [release-fin-config-calc](.github/skills/release-fin-config-calc/SKILL.md)。AI 发布交互步骤由该技能维护；技能会检查待提交文件、补齐版本号并确认提交摘要，再调用同一发布脚本。
 
 ### 手工构建
 
