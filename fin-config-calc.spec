@@ -12,7 +12,13 @@ data_files = collect_data_files(
     "shou_cuo_guan_bao",
     includes=["ui/user_guide.html"],
 ) + copy_metadata("fin-config-calc")
-binary_files = [(str(Path(sys.prefix) / "Library" / "bin" / "libexpat.dll"), ".")]
+conda_bin_dir = Path(sys.prefix) / "Library" / "bin"
+required_dlls = [
+    conda_bin_dir / "libexpat.dll",
+    *sorted(conda_bin_dir.glob("libcrypto*.dll")),
+    *sorted(conda_bin_dir.glob("libssl*.dll")),
+]
+binary_files = [(str(dll_path), ".") for dll_path in required_dlls]
 
 analysis = Analysis(
     ["src/shou_cuo_guan_bao/ui/__main__.py"],
@@ -34,6 +40,7 @@ analysis = Analysis(
         "oss2",
         "pandas",
         "pydantic",
+        "pytest",
         "requests",
         "setuptools",
         "xlsxwriter",
@@ -46,27 +53,20 @@ python_archive = PYZ(analysis.pure)
 executable = EXE(
     python_archive,
     analysis.scripts,
+    analysis.binaries,
+    analysis.datas,
     [],
-    exclude_binaries=True,
-    name="手搓管报",
+    name=f"手搓管报-v{app_version}",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
+    upx_exclude=[],
+    runtime_tmpdir=None,
     console=True,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-)
-
-distribution = COLLECT(
-    executable,
-    analysis.binaries,
-    analysis.datas,
-    strip=False,
-    upx=True,
-    upx_exclude=[],
-    name=f"手搓管报-{app_version}",
 )

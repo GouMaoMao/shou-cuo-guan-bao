@@ -9,7 +9,7 @@ import threading
 import time
 import traceback
 import webbrowser
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from datetime import datetime
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
@@ -20,9 +20,12 @@ from rich.text import Text
 from textual import work
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal, Vertical
+from textual.theme import Theme
 from textual.widgets import Button, DataTable, Input, Label, ProgressBar, RichLog, Static
 from textual.worker import Worker, WorkerState
 
+from shou_cuo_guan_bao import __version__
+from shou_cuo_guan_bao.ui.update_checker import UpdateInfo, check_latest_release
 from shou_cuo_guan_bao.utils import (
     ExecutionProgress,
     FunctionPreview,
@@ -33,49 +36,97 @@ from shou_cuo_guan_bao.utils.io_dataframe_excel import read_excel
 
 SETTINGS_PATH = Path(os.getenv("LOCALAPPDATA", Path.home())) / "手搓管报" / "ui-settings.json"
 USER_GUIDE_PATH = Path(__file__).with_name("user_guide.html")
+CLOUD_MIST_THEME_NAME = "cloud-mist-light"
+CLOUD_MIST_THEME = Theme(
+    name=CLOUD_MIST_THEME_NAME,
+    primary="#4E7396",
+    secondary="#6E8CA8",
+    accent="#5A7FA2",
+    foreground="#24303F",
+    background="#F5F7FA",
+    surface="#FFFFFF",
+    panel="#EDF2F7",
+    success="#3B7A57",
+    warning="#9A671E",
+    error="#B44343",
+    dark=False,
+    variables={
+        "border": "#8FA6BC",
+        "border-blurred": "#D5DFE9",
+        "button-color-foreground": "#FFFFFF",
+        "input-cursor-background": "#24303F",
+        "input-cursor-foreground": "#FFFFFF",
+        "input-selection-background": "#DCE7F3",
+    },
+)
 
 _LOG_LEVEL_STYLES = {
-    "INFO": "",
-    "WARNING": "bold yellow",
-    "ERROR": "bold red",
-    "CRITICAL": "bold white on red",
+    "INFO": "#24303F",
+    "WARNING": "bold #9A671E",
+    "ERROR": "bold #B44343",
+    "CRITICAL": "bold #FFFFFF on #B44343",
 }
+_LOG_MUTED_STYLE = "#7B8A9A"
 _LOG_DETAIL_INDENT = " " * 20
 _PROGRESS_FUNCTION_WIDTH = 36
 
 try:
     _APP_VERSION = version("fin-config-calc")
 except PackageNotFoundError:
-    _APP_VERSION = "开发版"
+    _APP_VERSION = __version__ or "开发版"
 
 
 class ScheduleApp(App[None]):
     """运行 Excel 调度表的终端用户界面。
 
-    功能：允许用户输入调度表路径和工作表名称，在后台执行调度任务，并展示结果。
+    功能：允许用户输入调度表路径和工作表名称，在后台执行调度任务，展示执行日志，并检测新版本。
     输入数据：``.xlsx`` 或 ``.xlsm`` 调度表路径，以及可选的工作表名称。
-    输出结果：界面中显示执行状态、每一步返回值或异常信息。
+    输出结果：界面中显示执行状态、每一步返回值、异常信息及可选的新版本下载入口。
     """
 
     TITLE = "手搓管报"
     SUB_TITLE = "任务调度控制台"
     CSS = """
     Screen {
-        background: $surface;
+        background: #F5F7FA;
+        color: #24303F;
     }
 
     #content {
         width: 1fr;
         height: 1fr;
-        background: $panel;
+        background: #F5F7FA;
+    }
+
+    #header-bar {
+        height: 2;
+        margin: 1 2 0 2;
+        border-bottom: solid #D5DFE9;
     }
 
     #title {
-        height: 2;
-        margin: 1 2 0 2;
-        color: $text;
+        width: 1fr;
+        height: 1;
+        color: #24303F;
         text-style: bold;
-        border-bottom: solid $primary;
+    }
+
+    #download-update {
+        display: none;
+        width: auto;
+        min-width: 0;
+        height: 1;
+        margin: 0;
+        padding: 0 2;
+        border: none;
+        background: #DCE8F5;
+        color: #2C5275;
+        text-style: bold;
+    }
+
+    #download-update:hover, #download-update:focus {
+        background: #C9DCF0;
+        color: #1E3E5C;
     }
 
     #fields {
@@ -98,12 +149,20 @@ class ScheduleApp(App[None]):
 
     .field-label {
         height: 1;
+        color: #46586B;
         text-style: bold;
     }
 
     .field-group Input {
         width: 1fr;
         margin-top: 1;
+        background: #FFFFFF;
+        color: #24303F;
+        border: tall #D5DFE9;
+    }
+
+    .field-group Input:focus {
+        border: tall #4E7396;
     }
 
     #actions {
@@ -112,14 +171,48 @@ class ScheduleApp(App[None]):
         align-horizontal: right;
     }
 
-    Button {
+    #actions Button {
         min-width: 12;
         margin-left: 1;
+        background: #FFFFFF;
+        color: #334659;
+        border: tall #D5DFE9;
+    }
+
+    #actions Button:hover {
+        background: #EBF0F6;
+        color: #1F2E3D;
+    }
+
+    #actions Button:disabled {
+        background: #EEF2F6;
+        color: #9AA8B6;
+        border: tall #E1E7EE;
+        text-opacity: 100%;
+    }
+
+    #actions Button.-primary {
+        background: #4E7396;
+        color: #FFFFFF;
+        border: tall #426382;
+        text-style: bold;
+    }
+
+    #actions Button.-primary:hover {
+        background: #426382;
+        color: #FFFFFF;
+    }
+
+    #actions Button.-primary:disabled {
+        background: #9DB1C4;
+        color: #F5F7FA;
+        border: tall #9DB1C4;
+        text-opacity: 100%;
     }
 
     .section-title {
         height: 1;
-        color: $text-muted;
+        color: #5C6F82;
         text-style: bold;
     }
 
@@ -127,6 +220,7 @@ class ScheduleApp(App[None]):
         height: 2;
         margin: 0 2;
         padding-top: 1;
+        color: #3B4E61;
     }
 
     #progress {
@@ -140,12 +234,13 @@ class ScheduleApp(App[None]):
     }
 
     #progress .bar--bar {
-        color: $primary;
-        background: $primary-background;
+        color: #4E7396;
+        background: #E2E9F0;
     }
 
     #progress .bar--complete {
-        color: $success;
+        color: #3B7A57;
+        background: #E2E9F0;
     }
 
     #log-heading {
@@ -155,7 +250,13 @@ class ScheduleApp(App[None]):
     #output, #preview-table {
         height: 1fr;
         margin: 0 2 1 2;
-        border: round $primary-background;
+        background: #FFFFFF;
+        color: #24303F;
+        border: round #D5DFE9;
+    }
+
+    #output:focus, #preview-table:focus {
+        border: round #8FA6BC;
     }
 
     #output {
@@ -165,12 +266,39 @@ class ScheduleApp(App[None]):
     #preview-table {
         display: none;
     }
+
+    #preview-table > .datatable--header {
+        background: #EBF0F6;
+        color: #2C3E50;
+        text-style: bold;
+    }
+
+    #preview-table > .datatable--odd-row {
+        background: #F8FAFC;
+    }
+
+    #preview-table > .datatable--even-row {
+        background: #FFFFFF;
+    }
     """
+
+    def __init__(
+        self,
+        *,
+        update_checker: Callable[[str], UpdateInfo | None] | None = None,
+    ) -> None:
+        super().__init__()
+        self._update_checker = update_checker
+        self._update_info: UpdateInfo | None = None
+        self.register_theme(CLOUD_MIST_THEME)
+        self.theme = CLOUD_MIST_THEME_NAME
 
     def compose(self) -> ComposeResult:
         """创建调度路径、工作表、执行按钮和结果日志控件。"""
         with Vertical(id="content"):
-            yield Static(f"管报任务调度控制台  v{_APP_VERSION}", id="title")
+            with Horizontal(id="header-bar"):
+                yield Static(f"管报任务调度控制台  v{_APP_VERSION}", id="title")
+                yield Button("", id="download-update")
             with Horizontal(id="fields"):
                 with Vertical(classes="field-group", id="path-group"):
                     yield Label("调度表路径", classes="field-label")
@@ -199,7 +327,7 @@ class ScheduleApp(App[None]):
             yield DataTable(id="preview-table", cursor_type="none", zebra_stripes=True)
 
     def on_mount(self) -> None:
-        """初始化任务预览表格列。"""
+        """初始化任务预览表格列、恢复配置并异步检查新版本。"""
         self._log_entries: list[str] = []
         self._step_started_at: dict[int, float] = {}
         self._app_thread_id = threading.get_ident()
@@ -216,6 +344,7 @@ class ScheduleApp(App[None]):
         settings = _load_settings()
         self.query_one("#schedule-path", Input).value = settings.get("schedule_path", "")
         self.query_one("#sheet-name", Input).value = settings.get("sheet_name", "调度")
+        self._check_for_updates()
 
     def on_unmount(self) -> None:
         """移除当前界面的 Loguru sink，避免日志发往已关闭的控件。"""
@@ -228,6 +357,9 @@ class ScheduleApp(App[None]):
             return
         if event.button.id == "help":
             self._open_user_guide()
+            return
+        if event.button.id == "download-update":
+            self._open_update_download()
             return
         if event.button.id == "copy-log":
             self.copy_to_clipboard("\n".join(self._log_entries))
@@ -273,6 +405,44 @@ class ScheduleApp(App[None]):
             )
             self._execute_schedule(path, sheet_name)
 
+    @work(thread=True, exclusive=True, group="update-check", exit_on_error=False)
+    def _check_for_updates(self) -> None:
+        checker = self._update_checker or check_latest_release
+        update_info = checker(_APP_VERSION)
+        if update_info is None:
+            return
+        try:
+            self.call_from_thread(self._show_update_available, update_info)
+        except RuntimeError:
+            pass
+
+    def _show_update_available(self, update_info: UpdateInfo) -> None:
+        self._update_info = update_info
+        button = self.query_one("#download-update", Button)
+        button.label = f"发现新版 v{update_info.latest_version} · 下载最新"
+        button.display = True
+
+    def _open_update_download(self) -> None:
+        if self._update_info is None:
+            return
+        candidate_urls = [self._update_info.download_url]
+        if self._update_info.release_url not in candidate_urls:
+            candidate_urls.append(self._update_info.release_url)
+
+        opened = False
+        for url in candidate_urls:
+            try:
+                if webbrowser.open(url):
+                    opened = True
+                    break
+            except webbrowser.Error:
+                continue
+
+        if opened:
+            self.notify(f"已在浏览器中打开 v{self._update_info.latest_version} 下载链接")
+        else:
+            self.notify("无法使用默认浏览器打开下载链接", severity="error")
+
     @work(thread=True, exclusive=True, group="schedule", exit_on_error=False)
     def _preview_schedule(self, schedule_path: Path, sheet_name: str) -> None:
         schedule = read_excel(schedule_path, sheet_name=sheet_name)
@@ -303,7 +473,7 @@ class ScheduleApp(App[None]):
                 _format_ui_log(
                     "START",
                     f"{step} {function}{comments}",
-                    style="bold cyan",
+                    style="bold #3B6990",
                 )
             )
             return
@@ -318,11 +488,13 @@ class ScheduleApp(App[None]):
             _format_ui_log(
                 "DONE",
                 f"{step} {function}{elapsed_text}  输出 {progress.result!s}",
-                style="green",
+                style="#2F7353",
             )
         )
 
     def on_worker_state_changed(self, event: Worker.StateChanged) -> None:
+        if event.worker.group == "update-check":
+            return
         if event.state is WorkerState.ERROR:
             error = event.worker.error
             if error is not None:
@@ -352,7 +524,7 @@ class ScheduleApp(App[None]):
                 "ERROR",
                 "调度任务执行失败",
                 _format_error_details(error),
-                "bold red",
+                "bold #B44343",
             )
         )
         self.query_one("#status", Static).update("执行失败")
@@ -413,6 +585,8 @@ def _relaunch_in_windows_terminal() -> bool:
 
     environment = os.environ.copy()
     environment["FIN_CONFIG_CALC_TERMINAL_RELAUNCHED"] = "1"
+    environment["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
+    environment.pop("_MEIPASS2", None)
     try:
         subprocess.Popen(
             [
@@ -450,7 +624,7 @@ def _format_loguru_record(record: Mapping[str, Any]) -> Text:
     timestamp = record.get("time")
     level_name = str(getattr(record.get("level"), "name", "INFO")).upper()
     message = str(record.get("message", ""))
-    style = _LOG_LEVEL_STYLES.get(level_name, "bold red")
+    style = _LOG_LEVEL_STYLES.get(level_name, "bold #B44343")
     if level_name == "INFO":
         return _format_ui_log(level_name, message, style=style, timestamp=timestamp)
 
@@ -479,7 +653,7 @@ def _format_ui_log(
     time_text = (timestamp or datetime.now().astimezone()).strftime("%H:%M:%S")
 
     text = Text()
-    text.append(time_text, style="dim")
+    text.append(time_text, style=_LOG_MUTED_STYLE)
     text.append("  ")
     text.append(f"{category:<8}  {source}", style=style)
     if detail is None:
@@ -488,7 +662,7 @@ def _format_ui_log(
     detail_lines = str(detail).splitlines() or [""]
     for line in detail_lines:
         text.append("\n")
-        text.append(_LOG_DETAIL_INDENT, style="dim")
+        text.append(_LOG_DETAIL_INDENT, style=_LOG_MUTED_STYLE)
         text.append(line, style=style)
     return text
 

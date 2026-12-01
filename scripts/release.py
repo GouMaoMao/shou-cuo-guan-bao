@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -58,6 +59,36 @@ def build_commit_message(version: str, summary: str) -> str:
     return f"release v{version}: {summary}"
 
 
+def build_release_tag(version: str) -> str:
+    return f"v{version}"
+
+
+def build_executable_path(version: str, root: Path = ROOT) -> Path:
+    return root / "dist" / f"手搓管报-v{version}.exe"
+
+
+def build_gh_release_command(
+    version: str,
+    summary: str,
+    target_commit: str,
+    executable: Path,
+) -> list[str]:
+    tag = build_release_tag(version)
+    return [
+        "gh",
+        "release",
+        "create",
+        tag,
+        str(executable),
+        "--target",
+        target_commit,
+        "--title",
+        tag,
+        "--notes",
+        summary,
+    ]
+
+
 def read_text(path: Path) -> str:
     with path.open(encoding="utf-8", newline="") as file:
         return file.read()
@@ -102,7 +133,33 @@ def ensure_release_preconditions(version: str) -> str:
     if not branch:
         raise ReleaseError("当前处于 detached HEAD，不能自动推送发布提交。")
 
+    if shutil.which("gh") is None:
+        raise ReleaseError("缺少 GitHub CLI（gh），请先安装 gh 再执行自动发布。")
+    gh_auth = subprocess.run(
+        ["gh", "auth", "status"],
+        cwd=ROOT,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    if gh_auth.returncode != 0:
+        raise ReleaseError("GitHub CLI 未登录或认证已失效，请先运行 gh auth login。")
+
     capture(["git", "remote", "get-url", "origin"])
+    tag = build_release_tag(version)
+    local_tag = subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}"],
+        cwd=ROOT,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    if local_tag.returncode == 0:
+        raise ReleaseError(f"本地已存在标签 {tag}，不能重复发布该版本。")
+    remote_tag = capture(["git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}"])
+    if remote_tag:
+        raise ReleaseError(f"远端已存在标签 {tag}，不能重复发布该版本。")
+
     run(["git", "diff", "--check"])
     run(["git", "diff", "--cached", "--check"])
     unresolved = capture(["git", "diff", "--name-only", "--diff-filter=U"])
@@ -147,7 +204,7 @@ def commit_and_push(version: str, summary: str, branch: str) -> str:
         raise ReleaseError("没有可提交的变更，发布已停止。")
 
     run(["git", "commit", "-m", build_commit_message(version, summary)])
-    commit = capture(["git", "rev-parse", "--short", "HEAD"])
+    commit = capture(["git", "rev-parse", "HEAD"])
 
     upstream = subprocess.run(
         ["git", "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"],
@@ -165,6 +222,9 @@ def commit_and_push(version: str, summary: str, branch: str) -> str:
 
 
 def build_executable(version: str) -> Path:
+    executable = build_executable_path(version)
+    if executable.exists():
+        executable.unlink()
     run(
         [
             str(EXPECTED_PYTHON),
@@ -175,10 +235,26 @@ def build_executable(version: str) -> Path:
             "fin-config-calc.spec",
         ]
     )
-    executable = ROOT / "dist" / f"手搓管报-{version}" / "手搓管报.exe"
     if not executable.is_file():
         raise ReleaseError(f"PyInstaller 已结束，但未生成预期文件：{executable}")
     return executable
+
+
+def publish_github_release(
+    version: str,
+    summary: str,
+    commit: str,
+    executable: Path,
+) -> str:
+    run(build_gh_release_command(version, summary, commit, executable))
+    subprocess.run(
+        ["git", "fetch", "--tags", "origin"],
+        cwd=ROOT,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    return build_release_tag(version)
 
 
 def release(version: str, summary: str) -> None:
@@ -187,18 +263,19 @@ def release(version: str, summary: str) -> None:
     run_quality_checks()
     commit = commit_and_push(version, summary, branch)
     executable = build_executable(version)
+    tag = publish_github_release(version, summary, commit, executable)
 
     print("\n发布完成：")
     print(f"  版本：{version}")
+    print(f"  标签：{tag}")
     print(f"  分支：{branch}")
-    print(f"  提交：{commit}")
-    print(f"  程序：{executable}")
-    print(f"  分发目录：{executable.parent}")
+    print(f"  提交：{commit[:7]}")
+    print(f"  安装包：{executable}")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="更新版本、运行检查、提交推送并构建 Windows EXE。",
+        description="更新版本、运行检查、提交推送、构建单文件 EXE 并发布 GitHub Release。",
     )
     parser.add_argument("version", help="新版本号，格式为 X.Y.Z，例如 0.2.0")
     parser.add_argument(
