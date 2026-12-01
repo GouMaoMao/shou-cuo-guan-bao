@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from fin_config_calc.utils.io_dataframe import write_dataframe
-from fin_config_calc.utils.io_parquet_sql import query_parquet_by_sql
+from shou_cuo_guan_bao.utils.io_dataframe import write_dataframe
+from shou_cuo_guan_bao.utils.io_parquet_sql import query_parquet_by_sql
 
 
 def query_sql(

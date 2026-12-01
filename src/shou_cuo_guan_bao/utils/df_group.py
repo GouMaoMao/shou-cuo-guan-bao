@@ -1,7 +1,7 @@
 import polars as pl
 from loguru import logger
 
-from fin_config_calc.utils.df_numeric import cast_numeric_columns
+from shou_cuo_guan_bao.utils.df_numeric import cast_numeric_columns
 
 
 def group_sum(

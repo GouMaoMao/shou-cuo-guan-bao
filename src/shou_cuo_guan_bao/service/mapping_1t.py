@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from fin_config_calc.utils.df_mapping_1t import mapping_1t_with_missed
-from fin_config_calc.utils.io_dataframe import read_dataframe, write_dataframe
+from shou_cuo_guan_bao.utils.df_mapping_1t import mapping_1t_with_missed
+from shou_cuo_guan_bao.utils.io_dataframe import read_dataframe, write_dataframe
 
 
 def mapping_1t(

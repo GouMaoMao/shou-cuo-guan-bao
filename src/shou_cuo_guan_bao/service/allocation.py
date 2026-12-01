@@ -6,10 +6,10 @@ from typing import Any
 
 import polars as pl
 
-from fin_config_calc.utils.df_allocator import DataAllocator
-from fin_config_calc.utils.df_assign_columns import assign_columns
-from fin_config_calc.utils.df_filter import filter_by_conditions
-from fin_config_calc.utils.io_dataframe import read_dataframe, write_dataframe
+from shou_cuo_guan_bao.utils.df_allocator import DataAllocator
+from shou_cuo_guan_bao.utils.df_assign_columns import assign_columns
+from shou_cuo_guan_bao.utils.df_filter import filter_by_conditions
+from shou_cuo_guan_bao.utils.io_dataframe import read_dataframe, write_dataframe
 
 
 def _require_columns(dataframe: pl.DataFrame, columns: Sequence[str], table_name: str) -> None:

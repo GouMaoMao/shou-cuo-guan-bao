@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from fin_config_calc.utils.df_reshape import unpivot_df
-from fin_config_calc.utils.io_dataframe import read_dataframe, write_dataframe
+from shou_cuo_guan_bao.utils.df_reshape import unpivot_df
+from shou_cuo_guan_bao.utils.io_dataframe import read_dataframe, write_dataframe
 
 REQUIRED_CONFIG_KEYS = {"unpivot_columns", "variable_column", "value_column"}
 

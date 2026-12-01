@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from fin_config_calc.utils.df_standardize_columns import standardize_columns_by_rules
-from fin_config_calc.utils.io_dataframe import read_dataframe, write_dataframe
+from shou_cuo_guan_bao.utils.df_standardize_columns import standardize_columns_by_rules
+from shou_cuo_guan_bao.utils.io_dataframe import read_dataframe, write_dataframe
 
 
 def standardize_columns(

@@ -10,7 +10,7 @@ description: "自动发布手搓管报：更新版本、执行检查、提交推
 ## 必需信息
 
 发布版本必须是明确的 `X.Y.Z` 格式。如果用户没有提供版本号，先从
-`src/fin_config_calc/__init__.py` 的 `__version__` 读取当前版本，再询问目标版本。
+`src/shou_cuo_guan_bao/__init__.py` 的 `__version__` 读取当前版本，再询问目标版本。
 不要自行推断应升级主版本、次版本或修订版本。
 
 ## 发布步骤
@@ -40,7 +40,7 @@ description: "自动发布手搓管报：更新版本、执行检查、提交推
 
 - 要求使用仓库本地的 `.venv\python.exe`；
 - 要求新版本高于 `__init__.py` 中的当前版本；
-- 更新唯一版本来源 `src\fin_config_calc\__init__.py`；
+- 更新唯一版本来源 `src\shou_cuo_guan_bao\__init__.py`；
 - 刷新 editable 安装元数据和打包依赖；
 - 存在测试时运行 pytest，然后执行 Ruff 检查、格式检查和 Pyright；
 - 创建标题为 `release v<版本号>: <已确认的类型和中文摘要>` 的提交，包含当前迭代的改动；

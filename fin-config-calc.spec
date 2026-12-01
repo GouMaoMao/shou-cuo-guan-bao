@@ -7,15 +7,15 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy
 
 # 版本来自已安装的包元数据，修改 pyproject.toml 后需重新 pip install -e .
 app_version = version("fin-config-calc")
-hidden_imports = collect_submodules("fin_config_calc")
+hidden_imports = collect_submodules("shou_cuo_guan_bao")
 data_files = collect_data_files(
-    "fin_config_calc",
+    "shou_cuo_guan_bao",
     includes=["ui/user_guide.html"],
 ) + copy_metadata("fin-config-calc")
 binary_files = [(str(Path(sys.prefix) / "Library" / "bin" / "libexpat.dll"), ".")]
 
 analysis = Analysis(
-    ["src/fin_config_calc/ui/__main__.py"],
+    ["src/shou_cuo_guan_bao/ui/__main__.py"],
     pathex=["src"],
     binaries=binary_files,
     datas=data_files,

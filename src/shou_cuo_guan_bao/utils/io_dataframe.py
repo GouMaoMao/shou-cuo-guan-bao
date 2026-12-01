@@ -3,7 +3,7 @@ from pathlib import Path
 import polars as pl
 from loguru import logger
 
-from fin_config_calc.utils.io_dataframe_excel import read_excel, write_excel
+from shou_cuo_guan_bao.utils.io_dataframe_excel import read_excel, write_excel
 
 EXCEL_INPUT_SUFFIXES = {".xlsx", ".xlsm"}
 SUPPORTED_OUTPUT_SUFFIXES = {".xlsx", ".parquet"}

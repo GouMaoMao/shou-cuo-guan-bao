@@ -1,16 +1,16 @@
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-from fin_config_calc.utils.df_diff import (
+from shou_cuo_guan_bao.utils.df_diff import (
     diff_by_group as compare_by_group,
 )
-from fin_config_calc.utils.df_diff import (
+from shou_cuo_guan_bao.utils.df_diff import (
     diff_by_row as compare_by_row,
 )
-from fin_config_calc.utils.df_diff import (
+from shou_cuo_guan_bao.utils.df_diff import (
     diff_by_row_pivot_to_excel,
 )
-from fin_config_calc.utils.io_dataframe import read_dataframe, write_dataframe
+from shou_cuo_guan_bao.utils.io_dataframe import read_dataframe, write_dataframe
 
 
 def diff_by_row(

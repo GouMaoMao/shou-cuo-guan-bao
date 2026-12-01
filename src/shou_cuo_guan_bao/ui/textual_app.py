@@ -23,13 +23,13 @@ from textual.containers import Horizontal, Vertical
 from textual.widgets import Button, DataTable, Input, Label, ProgressBar, RichLog, Static
 from textual.worker import Worker, WorkerState
 
-from fin_config_calc.utils import (
+from shou_cuo_guan_bao.utils import (
     ExecutionProgress,
     FunctionPreview,
     execute_functions,
     preview_functions,
 )
-from fin_config_calc.utils.io_dataframe_excel import read_excel
+from shou_cuo_guan_bao.utils.io_dataframe_excel import read_excel
 
 SETTINGS_PATH = Path(os.getenv("LOCALAPPDATA", Path.home())) / "手搓管报" / "ui-settings.json"
 USER_GUIDE_PATH = Path(__file__).with_name("user_guide.html")
@@ -58,7 +58,7 @@ class ScheduleApp(App[None]):
     """
 
     TITLE = "手搓管报"
-    SUB_TITLE = "管报任务调度控制台"
+    SUB_TITLE = "任务调度控制台"
     CSS = """
     Screen {
         background: $surface;

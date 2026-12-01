@@ -8,7 +8,7 @@ from typing import Any, Literal, NamedTuple
 
 from loguru import logger
 
-PACKAGE_ROOT = "fin_config_calc"
+PACKAGE_ROOT = "shou_cuo_guan_bao"
 SEQUENCE_COLUMN = "order"
 FUNCTION_COLUMN = "function"
 PARAMS_COLUMN = "params"
@@ -256,7 +256,7 @@ def _resolve_function(target: str) -> Callable[..., Any]:
     """根据函数路径字符串解析并返回函数对象。
 
     支持相对路径（相对于包）和绝对路径。若不提供完整包路径，
-    默认假定模块在 fin_config_calc 包内。
+    默认假定模块在 shou_cuo_guan_bao 包内。
 
     Args:
         target: 函数路径，格式为 'module.function' 或 'package.module.function'。

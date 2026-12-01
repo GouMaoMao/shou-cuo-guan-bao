@@ -1,8 +1,8 @@
 from pathlib import Path
 from typing import Any
 
-from fin_config_calc.utils.df_merge_concat import merge_left_metadata
-from fin_config_calc.utils.io_dataframe import read_dataframe, write_dataframe
+from shou_cuo_guan_bao.utils.df_merge_concat import merge_left_metadata
+from shou_cuo_guan_bao.utils.io_dataframe import read_dataframe, write_dataframe
 
 
 def merge_dims_attribute(

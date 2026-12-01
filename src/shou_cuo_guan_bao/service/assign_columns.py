@@ -1,8 +1,8 @@
 from pathlib import Path
 from typing import Any
 
-from fin_config_calc.utils.df_assign_columns import assign_columns as apply_assign_columns
-from fin_config_calc.utils.io_dataframe import read_dataframe, write_dataframe
+from shou_cuo_guan_bao.utils.df_assign_columns import assign_columns as apply_assign_columns
+from shou_cuo_guan_bao.utils.io_dataframe import read_dataframe, write_dataframe
 
 
 def assign_columns(

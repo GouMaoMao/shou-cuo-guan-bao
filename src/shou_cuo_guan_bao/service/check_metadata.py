@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from fin_config_calc.utils.df_check import df_check_metadata, df_check_metadata_validity
-from fin_config_calc.utils.io_dataframe import read_dataframe, write_dataframe
+from shou_cuo_guan_bao.utils.df_check import df_check_metadata, df_check_metadata_validity
+from shou_cuo_guan_bao.utils.io_dataframe import read_dataframe, write_dataframe
 
 
 def check_metadata(

@@ -21,7 +21,7 @@ dependencies = [
 
 # 安装项目后创建命令行入口：运行 fin-config-calc 等同于调用指定模块的 main()。
 [project.scripts]
-fin-config-calc = "fin_config_calc.ui.textual_app:main"
+fin-config-calc = "shou_cuo_guan_bao.ui.textual_app:main"
 
 # 可选依赖组：需要哪组工具时再安装，例如 pip install -e ".[dev]"。
 [project.optional-dependencies]
@@ -38,11 +38,11 @@ dev = [
 
 # Hatchling 的 wheel（Python 标准安装包格式）构建配置。
 [tool.hatch.build.targets.wheel]
-packages = ["src/fin_config_calc"] # 从 src 布局中找到要打包的 Python 包。
+packages = ["src/shou_cuo_guan_bao"] # 从 src 布局中找到要打包的 Python 包。
 
 # 版本的唯一来源：Hatchling 从这个文件中的 __version__ 读取版本号。
 [tool.hatch.version]
-path = "src/fin_config_calc/__init__.py"
+path = "src/shou_cuo_guan_bao/__init__.py"
 
 # pytest 测试配置。
 [tool.pytest.ini_options]

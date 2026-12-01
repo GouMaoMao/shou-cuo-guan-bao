@@ -1,8 +1,8 @@
 from collections.abc import Mapping
 from pathlib import Path
 
-from fin_config_calc.utils.df_filter import filter_by_conditions as apply_filter_by_conditions
-from fin_config_calc.utils.io_dataframe import read_dataframe, write_dataframe
+from shou_cuo_guan_bao.utils.df_filter import filter_by_conditions as apply_filter_by_conditions
+from shou_cuo_guan_bao.utils.io_dataframe import read_dataframe, write_dataframe
 
 
 def filter_by_conditions(

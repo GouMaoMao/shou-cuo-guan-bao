@@ -4,7 +4,7 @@
 
 ## 当前项目
 
-手搓管报 是一个面向本地财务数据加工的 Python 工具。用户通过 Excel 调度表配置步骤及 JSON 参数，程序按顺序调用 `fin_config_calc.service` 中的处理函数。项目使用 Python 3.12、Polars 和 `src` 布局。
+手搓管报 是一个面向本地财务数据加工的 Python 工具。用户通过 Excel 调度表配置步骤及 JSON 参数，程序按顺序调用 `shou_cuo_guan_bao.service` 中的处理函数。项目使用 Python 3.12、Polars 和 `src` 布局。
 
 当前代码依赖方向为：
 
@@ -24,7 +24,7 @@ ui -> service -> utils
 | 列 | 约定 |
 | --- | --- |
 | `order` | 唯一数值，用于确定执行顺序 |
-| `function` | `fin_config_calc` 包内处理函数的模块路径；调度步骤应使用 `service` 中的函数 |
+| `function` | `shou_cuo_guan_bao` 包内处理函数的模块路径；调度步骤应使用 `service` 中的函数 |
 | `params` | 字典、空值或 JSON 对象字符串，按关键字参数传给函数 |
 | `enabled` | `Y` 执行；`N` 或空值跳过 |
 | `comments` | 可选的步骤说明 |

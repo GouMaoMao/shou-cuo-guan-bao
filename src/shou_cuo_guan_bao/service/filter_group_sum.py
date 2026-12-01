@@ -2,10 +2,10 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import TypedDict
 
-from fin_config_calc.utils.df_filter import filter_by_conditions
-from fin_config_calc.utils.df_group import group_sum
-from fin_config_calc.utils.io_dataframe import read_dataframe
-from fin_config_calc.utils.io_dataframe_excel import read_excel, write_excel
+from shou_cuo_guan_bao.utils.df_filter import filter_by_conditions
+from shou_cuo_guan_bao.utils.df_group import group_sum
+from shou_cuo_guan_bao.utils.io_dataframe import read_dataframe
+from shou_cuo_guan_bao.utils.io_dataframe_excel import read_excel, write_excel
 
 FIELD_NAME_COLUMN = "standard"
 FIELD_COMMENT_COLUMN = "comments"

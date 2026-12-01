@@ -98,8 +98,8 @@ Excel 参数表，工具便可按既定顺序自动执行。规则验证通过�
 使用 Git 克隆仓库：
 
 ```powershell
-git clone https://github.com/Citric-acid/-FinConfigCalc.git
-Set-Location .\-FinConfigCalc
+git clone https://github.com/GouMaoMao/shou-cuo-guan-bao.git
+Set-Location .\shou-cuo-guan-bao
 ```
 
 也可以下载源码压缩包并解压，然后在 PowerShell 中进入包含 `pyproject.toml` 的项目根目录。
@@ -129,7 +129,7 @@ conda create --prefix .venv python=3.12 pip -y
 
 ```powershell
 .\.venv\python.exe --version
-.\.venv\python.exe -c "import fin_config_calc, polars, textual; print('环境安装成功')"
+.\.venv\python.exe -c "import shou_cuo_guan_bao, polars, textual; print('环境安装成功')"
 ```
 
 第一条命令应显示 Python 3.12，第二条命令应输出“环境安装成功”。
@@ -139,7 +139,7 @@ conda create --prefix .venv python=3.12 pip -y
 通过 Python 模块启动与 EXE 版本相同的调度界面：
 
 ```powershell
-.\.venv\python.exe -m fin_config_calc.ui
+.\.venv\python.exe -m shou_cuo_guan_bao.ui
 ```
 
 源码方式和 EXE 方式使用相同的调度表、功能参数和执行流程。本项目的解释器位于
@@ -179,7 +179,7 @@ comments: 筛选 2026 年 1 月实际明细
 6. 执行完成后复核关键汇总数、差异结果和最终报表。
 
 界面中的“使用说明”会打开随程序提供的完整用户手册，其中包含全部功能的参数、示例和常见
-问题；源码中的同一份手册位于 [src/fin_config_calc/ui/user_guide.html](src/fin_config_calc/ui/user_guide.html)。
+问题；源码中的同一份手册位于 [src/shou_cuo_guan_bao/ui/user_guide.html](src/shou_cuo_guan_bao/ui/user_guide.html)。
 
 ## 使用时要特别注意
 
@@ -214,9 +214,9 @@ comments: 筛选 2026 年 1 月实际明细
 ui -> service -> utils
 ```
 
-- `src/fin_config_calc/ui`：调度界面和内置用户手册；
-- `src/fin_config_calc/service`：面向财务场景的处理步骤；
-- `src/fin_config_calc/utils`：通用 DataFrame、文件读写和调度执行工具；
+- `src/shou_cuo_guan_bao/ui`：调度界面和内置用户手册；
+- `src/shou_cuo_guan_bao/service`：面向财务场景的处理步骤；
+- `src/shou_cuo_guan_bao/utils`：通用 DataFrame、文件读写和调度执行工具；
 - `tests/unit`：底层工具与单项服务测试；
 - `tests/integration`：从输入文件到输出结果的集成测试；
 - `templates`：预留的参数模板目录。
@@ -254,7 +254,7 @@ Windows 程序：
 版本号必须为高于当前版本的 `X.Y.Z`。脚本按以下顺序执行，任一步失败都会立即停止：
 
 1. 检查 Git 仓库、当前分支、当前版本与目标版本关系以及合并冲突；
-2. 更新 `src\fin_config_calc\__init__.py` 中的 `__version__`；
+2. 更新 `src\shou_cuo_guan_bao\__init__.py` 中的 `__version__`；
 3. 安装项目、开发检查及打包依赖；
 4. 存在测试文件时运行 pytest，然后运行 Ruff 和 Pyright；
 5. 暂存当前迭代的全部变更，以 `release v<版本号>: <摘要>` 提交并推送当前分支；
@@ -291,7 +291,7 @@ Windows 程序：
 dist\手搓管报-0.1.1\手搓管报.exe
 ```
 
-版本号唯一来源是 `src\fin_config_calc\__init__.py` 中的 `__version__`；修改后需先重新执行
+版本号唯一来源是 `src\shou_cuo_guan_bao\__init__.py` 中的 `__version__`；修改后需先重新执行
 `pip install -e .`，刷新本地安装元数据，再打包。
 不同版本的输出目录互不覆盖，可在 `dist` 中并存。
 

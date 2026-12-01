@@ -1,5 +1,5 @@
 """Textual user interface for running Excel schedules."""
 
-from fin_config_calc.ui.textual_app import ScheduleApp, main
+from shou_cuo_guan_bao.ui.textual_app import ScheduleApp, main
 
 __all__ = ["ScheduleApp", "main"]

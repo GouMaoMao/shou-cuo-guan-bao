@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_INIT_PATH = ROOT / "src" / "fin_config_calc" / "__init__.py"
+PACKAGE_INIT_PATH = ROOT / "src" / "shou_cuo_guan_bao" / "__init__.py"
 EXPECTED_PYTHON = ROOT / ".venv" / "python.exe"
 SEMVER_PATTERN = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 PACKAGE_VERSION_PATTERN = re.compile(

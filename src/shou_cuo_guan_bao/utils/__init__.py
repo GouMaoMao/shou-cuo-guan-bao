@@ -1,7 +1,7 @@
 """Low-level data processing utilities."""
 
-from fin_config_calc.utils.df_assign_columns import assign_columns
-from fin_config_calc.utils.function_runner import (
+from shou_cuo_guan_bao.utils.df_assign_columns import assign_columns
+from shou_cuo_guan_bao.utils.function_runner import (
     ExecutionProgress,
     FunctionPreview,
     execute_function,
