@@ -31,7 +31,7 @@ from fin_config_calc.utils import (
 )
 from fin_config_calc.utils.io_dataframe_excel import read_excel
 
-SETTINGS_PATH = Path(os.getenv("LOCALAPPDATA", Path.home())) / "FinConfigCalc" / "ui-settings.json"
+SETTINGS_PATH = Path(os.getenv("LOCALAPPDATA", Path.home())) / "手搓管报" / "ui-settings.json"
 USER_GUIDE_PATH = Path(__file__).with_name("user_guide.html")
 
 _LOG_LEVEL_STYLES = {
@@ -57,7 +57,7 @@ class ScheduleApp(App[None]):
     输出结果：界面中显示执行状态、每一步返回值或异常信息。
     """
 
-    TITLE = "FinConfigCalc"
+    TITLE = "手搓管报"
     SUB_TITLE = "管报任务调度控制台"
     CSS = """
     Screen {
@@ -391,7 +391,7 @@ class ScheduleApp(App[None]):
 
 
 def main() -> None:
-    """启动 FinConfigCalc Textual 用户界面。"""
+    """启动手搓管报 Textual 用户界面。"""
     if _relaunch_in_windows_terminal():
         return
     ScheduleApp().run()
@@ -421,7 +421,7 @@ def _relaunch_in_windows_terminal() -> bool:
                 "new",
                 "new-tab",
                 "--title",
-                "FinConfigCalc",
+                "手搓管报",
                 sys.executable,
             ],
             env=environment,

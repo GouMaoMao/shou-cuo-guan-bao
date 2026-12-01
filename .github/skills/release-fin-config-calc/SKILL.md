@@ -1,11 +1,11 @@
 ---
 name: release-fin-config-calc
-description: "自动发布 FinConfigCalc：更新版本、执行检查、提交推送并构建 Windows EXE。"
+description: "自动发布手搓管报：更新版本、执行检查、提交推送并构建 Windows EXE。"
 ---
 
-# FinConfigCalc 发布流程
+# 手搓管报发布流程
 
-当用户要求发布、升级版本或打包 FinConfigCalc 时，使用本技能。
+当用户要求发布、升级版本或打包手搓管报时，使用本技能。
 
 ## 必需信息
 
@@ -32,7 +32,7 @@ description: "自动发布 FinConfigCalc：更新版本、执行检查、提交�
 5. 不要单独修改版本文件、提交、推送或调用 PyInstaller。发布脚本负责按顺序执行这些操作，
    任一步失败都会停止。
 6. 报告发布版本、已推送的提交和分支，以及需要分发的完整
-   `dist\FinConfigCalc-<版本号>` 目录。
+   `dist\手搓管报-<版本号>` 目录。
 
 ## 流程保证
 
@@ -46,7 +46,7 @@ description: "自动发布 FinConfigCalc：更新版本、执行检查、提交�
 - 创建标题为 `release v<版本号>: <已确认的类型和中文摘要>` 的提交，包含当前迭代的改动；
 - 推送当前分支；如尚未设置 upstream，则为 `origin` 设置 upstream；
 - 只有推送成功后才构建程序；
-- 验证 `dist\FinConfigCalc-<版本号>\FinConfigCalc.exe` 存在。
+- 验证 `dist\手搓管报-<版本号>\手搓管报.exe` 存在。
 
 如果任一步失败，说明具体失败阶段。只有发布命令成功退出且对应版本的 EXE 存在，才能确认发布成功。
 终端输出中的 `发布完成` 是提示信息；如果输出被截断，不要求必须看到这行。不能仅凭文件存在判断成功，
@@ -58,4 +58,4 @@ description: "自动发布 FinConfigCalc：更新版本、执行检查、提交�
 - 提交前失败时，版本修改会保留在工作区，供诊断使用。
 - 提交或推送后失败时，不要改写 Git 历史。修复构建原因后，从已推送的提交运行文档中说明的
   PyInstaller 命令；只有修复需要另一个提交时才使用新版本号。
-- 分发整个版本目录，不要只分发 `FinConfigCalc.exe`。
+- 分发整个版本目录，不要只分发 `手搓管报.exe`。

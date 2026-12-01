@@ -1,4 +1,4 @@
-# FinConfigCalc Project Guidelines
+# 手搓管报 Project Guidelines
 
 ## Python Environment
 

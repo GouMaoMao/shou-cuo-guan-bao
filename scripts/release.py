@@ -1,4 +1,4 @@
-"""Create and publish a FinConfigCalc Windows release."""
+"""Create and publish a 手搓管报 Windows release."""
 
 from __future__ import annotations
 
@@ -175,7 +175,7 @@ def build_executable(version: str) -> Path:
             "fin-config-calc.spec",
         ]
     )
-    executable = ROOT / "dist" / f"FinConfigCalc-{version}" / "FinConfigCalc.exe"
+    executable = ROOT / "dist" / f"手搓管报-{version}" / "手搓管报.exe"
     if not executable.is_file():
         raise ReleaseError(f"PyInstaller 已结束，但未生成预期文件：{executable}")
     return executable

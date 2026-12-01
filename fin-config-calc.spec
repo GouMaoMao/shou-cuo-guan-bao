@@ -48,7 +48,7 @@ executable = EXE(
     analysis.scripts,
     [],
     exclude_binaries=True,
-    name="FinConfigCalc",
+    name="手搓管报",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -68,5 +68,5 @@ distribution = COLLECT(
     strip=False,
     upx=True,
     upx_exclude=[],
-    name=f"FinConfigCalc-{app_version}",
+    name=f"手搓管报-{app_version}",
 )
