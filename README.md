@@ -6,6 +6,7 @@
 ## 文档导航
 
 - 使用与安装：本文；完整功能参数见[内置用户手册](src/shou_cuo_guan_bao/ui/user_guide.html)。
+- 上手示例：[Demo：一家项目制公司的 8 月损益管报](Demo/README.md)，用 4 份数据源完整演示映射、补录与分摊。
 - 开发规则与质量检查：[编码规范](docs/coding-standards.md)。
 - AI 工作约束与阅读入口：[AGENTS.md](AGENTS.md)。
 - 未排期的增强候选：[路线图](docs/roadmap.md)，不代表现有能力或实施承诺。

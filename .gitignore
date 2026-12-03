@@ -5,7 +5,10 @@ __pycache__/
 .venv/
 dist/
 build/
-Demo/
+Demo/*.exe
+Demo/管报明细_所有期间.*
+Demo/*/output/
+~$*
 tests/*
 !tests/unit/
 tests/unit/*
