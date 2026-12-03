@@ -36,37 +36,41 @@ from shou_cuo_guan_bao.utils.io_dataframe_excel import read_excel
 
 SETTINGS_PATH = Path(os.getenv("LOCALAPPDATA", Path.home())) / "手搓管报" / "ui-settings.json"
 USER_GUIDE_PATH = Path(__file__).with_name("user_guide.html")
-CLOUD_MIST_THEME_NAME = "cloud-mist-light"
-CLOUD_MIST_THEME = Theme(
-    name=CLOUD_MIST_THEME_NAME,
-    primary="#4E7396",
-    secondary="#6E8CA8",
-    accent="#5A7FA2",
-    foreground="#24303F",
-    background="#F5F7FA",
-    surface="#FFFFFF",
-    panel="#EDF2F7",
-    success="#3B7A57",
-    warning="#9A671E",
-    error="#B44343",
+APP_THEME_NAME = "paper"
+APP_THEME = Theme(
+    name=APP_THEME_NAME,
+    primary="#5E6E7A",
+    secondary="#7D8A93",
+    accent="#5E6E7A",
+    foreground="#34383C",
+    background="#F3F3F0",
+    surface="#FBFBF9",
+    panel="#E8E8E4",
+    success="#5F7F62",
+    warning="#9A7B4F",
+    error="#A35A55",
     dark=False,
-    variables={
-        "border": "#8FA6BC",
-        "border-blurred": "#D5DFE9",
-        "button-color-foreground": "#FFFFFF",
-        "input-cursor-background": "#24303F",
-        "input-cursor-foreground": "#FFFFFF",
-        "input-selection-background": "#DCE7F3",
-    },
+    variables={"border": "#B9BDBA", "border-blurred": "#DCDDD8"},
+)
+TERMINAL_PROFILE_NAME = "手搓管报"
+TERMINAL_FRAGMENT_PATH = (
+    Path(os.getenv("LOCALAPPDATA", Path.home()))
+    / "Microsoft"
+    / "Windows Terminal"
+    / "Fragments"
+    / "手搓管报"
+    / "profile.json"
 )
 
 _LOG_LEVEL_STYLES = {
-    "INFO": "#24303F",
-    "WARNING": "bold #9A671E",
-    "ERROR": "bold #B44343",
-    "CRITICAL": "bold #FFFFFF on #B44343",
+    "INFO": "#34383C",
+    "WARNING": "#9A7B4F",
+    "ERROR": "#A35A55",
+    "CRITICAL": "bold #A35A55",
 }
-_LOG_MUTED_STYLE = "#7B8A9A"
+_LOG_MUTED_STYLE = "#8A9096"
+_LOG_START_STYLE = "#5E6E7A"
+_LOG_DONE_STYLE = "#5F7F62"
 _LOG_DETAIL_INDENT = " " * 20
 _PROGRESS_FUNCTION_WIDTH = 36
 
@@ -87,198 +91,70 @@ class ScheduleApp(App[None]):
     TITLE = "手搓管报"
     SUB_TITLE = "任务调度控制台"
     CSS = """
-    Screen {
-        background: #F5F7FA;
-        color: #24303F;
-    }
-
     #content {
-        width: 1fr;
-        height: 1fr;
-        background: #F5F7FA;
+        padding: 1 2;
     }
 
-    #header-bar {
-        height: 2;
-        margin: 1 2 0 2;
-        border-bottom: solid #D5DFE9;
+    #header-bar, #fields, .field-group, #actions {
+        height: auto;
     }
 
     #title {
         width: 1fr;
-        height: 1;
-        color: #24303F;
         text-style: bold;
     }
 
     #download-update {
         display: none;
-        width: auto;
-        min-width: 0;
-        height: 1;
-        margin: 0;
-        padding: 0 2;
-        border: none;
-        background: #DCE8F5;
-        color: #2C5275;
-        text-style: bold;
-    }
-
-    #download-update:hover, #download-update:focus {
-        background: #C9DCF0;
-        color: #1E3E5C;
     }
 
     #fields {
-        height: 5;
-        margin: 1 2 0 2;
-    }
-
-    .field-group {
-        width: 1fr;
-        height: 5;
+        margin-top: 1;
     }
 
     #path-group {
-        margin-right: 1;
+        width: 3fr;
+        margin-right: 2;
     }
 
     #sheet-group {
-        margin-left: 1;
-    }
-
-    .field-label {
-        height: 1;
-        color: #46586B;
-        text-style: bold;
-    }
-
-    .field-group Input {
         width: 1fr;
-        margin-top: 1;
-        background: #FFFFFF;
-        color: #24303F;
-        border: tall #D5DFE9;
     }
 
-    .field-group Input:focus {
-        border: tall #4E7396;
+    .field-label, #status {
+        color: $text-muted;
     }
 
     #actions {
-        height: 3;
-        margin: 1 2;
-        align-horizontal: right;
+        margin: 1 0;
     }
 
     #actions Button {
-        min-width: 12;
-        margin-left: 1;
-        background: #FFFFFF;
-        color: #334659;
-        border: tall #D5DFE9;
+        margin-right: 2;
     }
 
-    #actions Button:hover {
-        background: #EBF0F6;
-        color: #1F2E3D;
-    }
-
-    #actions Button:disabled {
-        background: #EEF2F6;
-        color: #9AA8B6;
-        border: tall #E1E7EE;
-        text-opacity: 100%;
-    }
-
-    #actions Button.-primary {
-        background: #4E7396;
-        color: #FFFFFF;
-        border: tall #426382;
-        text-style: bold;
-    }
-
-    #actions Button.-primary:hover {
-        background: #426382;
-        color: #FFFFFF;
-    }
-
-    #actions Button.-primary:disabled {
-        background: #9DB1C4;
-        color: #F5F7FA;
-        border: tall #9DB1C4;
-        text-opacity: 100%;
-    }
-
-    .section-title {
-        height: 1;
-        color: #5C6F82;
-        text-style: bold;
-    }
-
-    #status {
-        height: 2;
-        margin: 0 2;
-        padding-top: 1;
-        color: #3B4E61;
-    }
-
-    #progress {
-        width: 1fr;
-        height: 2;
-        margin: 0 2;
-    }
-
-    #progress > #bar {
+    #actions-spacer {
         width: 1fr;
     }
 
-    #progress .bar--bar {
-        color: #4E7396;
-        background: #E2E9F0;
-    }
-
-    #progress .bar--complete {
-        color: #3B7A57;
-        background: #E2E9F0;
-    }
-
-    #log-heading {
-        margin: 1 2 0 2;
+    #progress, #progress > #bar {
+        width: 1fr;
     }
 
     #output, #preview-table {
         height: 1fr;
-        margin: 0 2 1 2;
-        background: #FFFFFF;
-        color: #24303F;
-        border: round #D5DFE9;
-    }
-
-    #output:focus, #preview-table:focus {
-        border: round #8FA6BC;
+        margin-top: 1;
+        background: $background;
+        border: round $border-blurred;
+        scrollbar-size-vertical: 1;
     }
 
     #output {
-        padding: 1;
+        padding: 0 1;
     }
 
     #preview-table {
         display: none;
-    }
-
-    #preview-table > .datatable--header {
-        background: #EBF0F6;
-        color: #2C3E50;
-        text-style: bold;
-    }
-
-    #preview-table > .datatable--odd-row {
-        background: #F8FAFC;
-    }
-
-    #preview-table > .datatable--even-row {
-        background: #FFFFFF;
     }
     """
 
@@ -290,31 +166,33 @@ class ScheduleApp(App[None]):
         super().__init__()
         self._update_checker = update_checker
         self._update_info: UpdateInfo | None = None
-        self.register_theme(CLOUD_MIST_THEME)
-        self.theme = CLOUD_MIST_THEME_NAME
+        self.register_theme(APP_THEME)
+        self.theme = APP_THEME_NAME
 
     def compose(self) -> ComposeResult:
         """创建调度路径、工作表、执行按钮和结果日志控件。"""
         with Vertical(id="content"):
             with Horizontal(id="header-bar"):
-                yield Static(f"管报任务调度控制台  v{_APP_VERSION}", id="title")
-                yield Button("", id="download-update")
+                yield Static(f"任务调度控制台  v{_APP_VERSION}", id="title")
+                yield Button("", id="download-update", compact=True, flat=True)
             with Horizontal(id="fields"):
                 with Vertical(classes="field-group", id="path-group"):
                     yield Label("调度表路径", classes="field-label")
                     yield Input(
                         placeholder=r"D:\Data\损益管报参数.xlsx",
                         id="schedule-path",
+                        compact=True,
                     )
                 with Vertical(classes="field-group", id="sheet-group"):
                     yield Label("调度表名称", classes="field-label")
-                    yield Input(value="调度", id="sheet-name")
+                    yield Input(value="调度", id="sheet-name", compact=True)
             with Horizontal(id="actions"):
-                yield Button("退出", id="quit")
-                yield Button("使用说明", id="help")
-                yield Button("复制日志", id="copy-log", disabled=True)
-                yield Button("预览任务步骤", id="preview")
-                yield Button("执行调度", id="run", variant="primary")
+                yield Button("执行调度", id="run", variant="primary", compact=True)
+                yield Button("预览步骤", id="preview", compact=True)
+                yield Button("复制日志", id="copy-log", disabled=True, compact=True)
+                yield Static(id="actions-spacer")
+                yield Button("使用说明", id="help", compact=True)
+                yield Button("退出", id="quit", compact=True)
             yield Static("等待执行", id="status")
             yield ProgressBar(
                 total=1,
@@ -322,7 +200,6 @@ class ScheduleApp(App[None]):
                 show_eta=False,
                 id="progress",
             )
-            yield Static("任务信息", classes="section-title", id="log-heading")
             yield RichLog(id="output", markup=True, wrap=True)
             yield DataTable(id="preview-table", cursor_type="none", zebra_stripes=True)
 
@@ -473,7 +350,7 @@ class ScheduleApp(App[None]):
                 _format_ui_log(
                     "START",
                     f"{step} {function}{comments}",
-                    style="bold #3B6990",
+                    style=_LOG_START_STYLE,
                 )
             )
             return
@@ -488,7 +365,7 @@ class ScheduleApp(App[None]):
             _format_ui_log(
                 "DONE",
                 f"{step} {function}{elapsed_text}  输出 {progress.result!s}",
-                style="#2F7353",
+                style=_LOG_DONE_STYLE,
             )
         )
 
@@ -524,7 +401,7 @@ class ScheduleApp(App[None]):
                 "ERROR",
                 "调度任务执行失败",
                 _format_error_details(error),
-                "bold #B44343",
+                _LOG_LEVEL_STYLES["ERROR"],
             )
         )
         self.query_one("#status", Static).update("执行失败")
@@ -587,6 +464,7 @@ def _relaunch_in_windows_terminal() -> bool:
     environment["FIN_CONFIG_CALC_TERMINAL_RELAUNCHED"] = "1"
     environment["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
     environment.pop("_MEIPASS2", None)
+    profile_args = ["--profile", TERMINAL_PROFILE_NAME] if _write_terminal_profile() else []
     try:
         subprocess.Popen(
             [
@@ -594,12 +472,57 @@ def _relaunch_in_windows_terminal() -> bool:
                 "--window",
                 "new",
                 "new-tab",
+                *profile_args,
                 "--title",
                 "手搓管报",
                 sys.executable,
             ],
             env=environment,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+    except OSError:
+        return False
+    return True
+
+
+def _write_terminal_profile() -> bool:
+    """写入 Windows Terminal 配置片段：浅色背景与系统自带的 Cascadia Mono Light 字体。"""
+    palette = {
+        "black": "#34383C",
+        "red": "#A35A55",
+        "green": "#5F7F62",
+        "yellow": "#9A7B4F",
+        "blue": "#5E6E7A",
+        "purple": "#7E6F86",
+        "cyan": "#5D7F80",
+        "white": "#D6D6D1",
+    }
+    scheme = {"name": TERMINAL_PROFILE_NAME}
+    for color, value in palette.items():
+        scheme[color] = value
+        scheme[f"bright{color.capitalize()}"] = value
+    scheme.update(
+        background="#F3F3F0",
+        foreground="#34383C",
+        cursorColor="#5E6E7A",
+        selectionBackground="#DCDDD8",
+    )
+    fragment = {
+        "profiles": [
+            {
+                "name": TERMINAL_PROFILE_NAME,
+                "commandline": sys.executable,
+                "colorScheme": TERMINAL_PROFILE_NAME,
+                "font": {"face": "Cascadia Mono", "weight": "light", "size": 11},
+                "padding": "8",
+            }
+        ],
+        "schemes": [scheme],
+    }
+    try:
+        TERMINAL_FRAGMENT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        TERMINAL_FRAGMENT_PATH.write_text(
+            json.dumps(fragment, ensure_ascii=False, indent=2), encoding="utf-8"
         )
     except OSError:
         return False
@@ -624,7 +547,7 @@ def _format_loguru_record(record: Mapping[str, Any]) -> Text:
     timestamp = record.get("time")
     level_name = str(getattr(record.get("level"), "name", "INFO")).upper()
     message = str(record.get("message", ""))
-    style = _LOG_LEVEL_STYLES.get(level_name, "bold #B44343")
+    style = _LOG_LEVEL_STYLES.get(level_name, _LOG_LEVEL_STYLES["ERROR"])
     if level_name == "INFO":
         return _format_ui_log(level_name, message, style=style, timestamp=timestamp)
 
