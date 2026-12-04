@@ -2,16 +2,13 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy_metadata
+from PyInstaller.utils.hooks import collect_submodules, copy_metadata
 
 
 # 版本来自已安装的包元数据，修改 pyproject.toml 后需重新 pip install -e .
 app_version = version("fin-config-calc")
 hidden_imports = collect_submodules("shou_cuo_guan_bao")
-data_files = collect_data_files(
-    "shou_cuo_guan_bao",
-    includes=["ui/user_guide.html"],
-) + copy_metadata("fin-config-calc")
+data_files = copy_metadata("fin-config-calc")
 conda_bin_dir = Path(sys.prefix) / "Library" / "bin"
 required_dlls = [
     conda_bin_dir / "libexpat.dll",

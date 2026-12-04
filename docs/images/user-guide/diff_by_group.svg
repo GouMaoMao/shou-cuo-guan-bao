@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="938" height="352" viewBox="0 0 938 352" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d15b2a"/></marker></defs>
+<rect x="0.5" y="0.5" width="937" height="351" fill="#fbfcfa" stroke="#d7ddd8" rx="8"/>
+<path d="M201.4,99.0 C222.1,99.0 222.1,148.0 242.8,148.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M212.8,232.0 C227.8,232.0 227.8,148.0 242.8,148.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M490.8,148.0 C505.8,148.0 505.8,159.0 520.8,159.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="35.4" y="38.0" font-size="13" font-weight="700" fill="#17212b">left：管报明细</text>
+<rect x="35.4" y="46.0" width="160.0" height="106.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="35.4" y="46.0" width="62.0" height="28" fill="#3d5257" rx="3"/>
+<text x="45.4" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">期间</text>
+<rect x="97.4" y="46.0" width="49.0" height="28" fill="#3d5257"/>
+<text x="107.4" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">部门</text>
+<rect x="146.4" y="46.0" width="49.0" height="28" fill="#3d5257" rx="3"/>
+<text x="156.4" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">金额</text>
+<text x="45.4" y="91.5" font-size="12.5" fill="#1f2a33">202608</text>
+<text x="107.4" y="91.5" font-size="12.5" fill="#1f2a33">D01</text>
+<text x="156.4" y="91.5" font-size="12.5" fill="#1f2a33">100</text>
+<line x1="35.4" y1="100.0" x2="195.4" y2="100.0" stroke="#e3e8e4"/>
+<text x="45.4" y="117.5" font-size="12.5" fill="#1f2a33">202608</text>
+<text x="107.4" y="117.5" font-size="12.5" fill="#1f2a33">D01</text>
+<text x="156.4" y="117.5" font-size="12.5" fill="#1f2a33">50</text>
+<line x1="35.4" y1="126.0" x2="195.4" y2="126.0" stroke="#e3e8e4"/>
+<text x="45.4" y="143.5" font-size="12.5" fill="#1f2a33">202608</text>
+<text x="107.4" y="143.5" font-size="12.5" fill="#1f2a33">D02</text>
+<text x="156.4" y="143.5" font-size="12.5" fill="#1f2a33">80</text>
+<line x1="97.4" y1="74.0" x2="97.4" y2="152.0" stroke="#e3e8e4"/>
+<line x1="146.4" y1="74.0" x2="146.4" y2="152.0" stroke="#e3e8e4"/>
+<text x="24.0" y="184.0" font-size="13" font-weight="700" fill="#17212b">right：总账余额</text>
+<rect x="24.0" y="192.0" width="182.8" height="80.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="24.0" y="192.0" width="63.3" height="28" fill="#3d5257" rx="3"/>
+<text x="34.0" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">period</text>
+<rect x="87.2" y="192.0" width="52.0" height="28" fill="#3d5257"/>
+<text x="97.2" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">dept</text>
+<rect x="139.2" y="192.0" width="67.5" height="28" fill="#3d5257" rx="3"/>
+<text x="149.2" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">amount</text>
+<text x="34.0" y="237.5" font-size="12.5" fill="#1f2a33">202608</text>
+<text x="97.2" y="237.5" font-size="12.5" fill="#1f2a33">D01</text>
+<text x="149.2" y="237.5" font-size="12.5" fill="#1f2a33">150</text>
+<line x1="24.0" y1="246.0" x2="206.8" y2="246.0" stroke="#e3e8e4"/>
+<text x="34.0" y="263.5" font-size="12.5" fill="#1f2a33">202608</text>
+<text x="97.2" y="263.5" font-size="12.5" fill="#1f2a33">D02</text>
+<text x="149.2" y="263.5" font-size="12.5" fill="#1f2a33">70</text>
+<line x1="87.2" y1="220.0" x2="87.2" y2="272.0" stroke="#e3e8e4"/>
+<line x1="139.2" y1="220.0" x2="139.2" y2="272.0" stroke="#e3e8e4"/>
+<rect x="250.8" y="82.5" width="234.1" height="131.0" fill="#fff6ef" stroke="#d15b2a" stroke-width="1.4" rx="7"/>
+<text x="264.8" y="106.5" font-size="13" font-weight="700" fill="#a8431a">service.diff_by_group</text>
+<text x="264.8" y="128.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">left_groupby: [&quot;期间&quot;,&quot;部门&quot;]</text>
+<text x="264.8" y="145.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">left_sum: [&quot;金额&quot;]</text>
+<text x="264.8" y="162.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">right_groupby: [&quot;period&quot;,&quot;dept&quot;]</text>
+<text x="264.8" y="179.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">right_sum: [&quot;amount&quot;]</text>
+<text x="264.8" y="196.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">abs_delta: 0.5</text>
+<text x="528.8" y="124.0" font-size="13" font-weight="700" fill="#17212b">差异结果：只保留差额 ≥ abs_delta 的分组</text>
+<rect x="528.8" y="132.0" width="384.8" height="54.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="528.8" y="132.0" width="62.0" height="28" fill="#3d5257" rx="3"/>
+<text x="538.8" y="150.5" font-size="12.5" font-weight="700" fill="#ffffff">期间</text>
+<rect x="590.8" y="132.0" width="49.0" height="28" fill="#3d5257"/>
+<text x="600.8" y="150.5" font-size="12.5" font-weight="700" fill="#ffffff">部门</text>
+<rect x="639.8" y="132.0" width="82.8" height="28" fill="#3d5257"/>
+<text x="649.8" y="150.5" font-size="12.5" font-weight="700" fill="#ffffff">金额_left</text>
+<rect x="722.6" y="132.0" width="108.2" height="28" fill="#3d5257"/>
+<text x="732.6" y="150.5" font-size="12.5" font-weight="700" fill="#ffffff">amount_right</text>
+<rect x="830.8" y="132.0" width="82.8" height="28" fill="#b08a00" rx="3"/>
+<text x="840.8" y="150.5" font-size="12.5" font-weight="700" fill="#ffffff">金额_diff</text>
+<text x="538.8" y="177.5" font-size="12.5" fill="#1f2a33">202608</text>
+<text x="600.8" y="177.5" font-size="12.5" fill="#1f2a33">D02</text>
+<text x="649.8" y="177.5" font-size="12.5" fill="#1f2a33">80</text>
+<text x="732.6" y="177.5" font-size="12.5" fill="#1f2a33">70</text>
+<rect x="831.3" y="160.5" width="81.8" height="25" fill="#fff2b8"/>
+<text x="840.8" y="177.5" font-size="12.5" fill="#5a4500">10</text>
+<line x1="590.8" y1="160.0" x2="590.8" y2="186.0" stroke="#e3e8e4"/>
+<line x1="639.8" y1="160.0" x2="639.8" y2="186.0" stroke="#e3e8e4"/>
+<line x1="722.6" y1="160.0" x2="722.6" y2="186.0" stroke="#e3e8e4"/>
+<line x1="830.8" y1="160.0" x2="830.8" y2="186.0" stroke="#e3e8e4"/>
+<rect x="24.0" y="287.0" width="14" height="14" fill="#fff2b8" stroke="#b08a00" rx="2"/>
+<text x="44.0" y="298.0" font-size="12" fill="#5d6975">被修改的值</text>
+<text x="24" y="322.0" font-size="12" fill="#5d6975">两侧先各自按分组求和，再按位置对应字段比较。D01 两侧都是 150，没有差异，不输出。</text>
+</svg>

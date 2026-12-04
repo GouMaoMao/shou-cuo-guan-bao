@@ -1,7 +1,7 @@
 # 开发与发布
 
 本文面向开发者，说明源码运行、技术框架、本地开发和 Windows 程序构建发布。使用说明见
-[README](../README.md)，开发约定和质量检查命令见[编码规范](coding-standards.md)。
+[README](../README.md) 和[使用手册](user-guide.md)，开发约定和质量检查命令见[编码规范](coding-standards.md)。
 
 ## 源码运行
 
@@ -83,7 +83,7 @@ conda create --prefix .venv python=3.12 pip -y
 
 项目采用 `src` 布局：
 
-- `src/shou_cuo_guan_bao/ui`：调度界面和内置用户手册；
+- `src/shou_cuo_guan_bao/ui`：调度界面，“使用说明”按钮打开 GitHub 上的[使用手册](user-guide.md)；
 - `src/shou_cuo_guan_bao/service`：面向财务场景的处理步骤；
 - `src/shou_cuo_guan_bao/utils`：通用 DataFrame、文件读写和调度执行工具。
 

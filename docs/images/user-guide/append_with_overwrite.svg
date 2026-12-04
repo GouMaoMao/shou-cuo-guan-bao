@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="813" height="404" viewBox="0 0 813 404" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d15b2a"/></marker></defs>
+<rect x="0.5" y="0.5" width="812" height="403" fill="#fbfcfa" stroke="#d7ddd8" rx="8"/>
+<path d="M249.5,112.0 C264.5,112.0 264.5,174.0 279.5,174.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M249.5,271.0 C264.5,271.0 264.5,174.0 279.5,174.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M531.4,174.0 C546.4,174.0 546.4,185.0 561.4,185.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="24.0" y="38.0" font-size="13" font-weight="700" fill="#17212b">存量文件（执行前）</text>
+<rect x="24.0" y="46.0" width="219.5" height="132.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="24.0" y="46.0" width="78.8" height="28" fill="#3d5257" rx="3"/>
+<text x="34.0" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">d_period</text>
+<rect x="102.8" y="46.0" width="67.5" height="28" fill="#3d5257"/>
+<text x="112.8" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">d_dept</text>
+<rect x="170.2" y="46.0" width="73.2" height="28" fill="#3d5257" rx="3"/>
+<text x="180.2" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">m_value</text>
+<text x="34.0" y="91.5" font-size="12.5" fill="#1f2a33">202607</text>
+<text x="112.8" y="91.5" font-size="12.5" fill="#1f2a33">D01</text>
+<text x="180.2" y="91.5" font-size="12.5" fill="#1f2a33">90</text>
+<line x1="24.0" y1="100.0" x2="243.5" y2="100.0" stroke="#e3e8e4"/>
+<text x="34.0" y="117.5" font-size="12.5" fill="#1f2a33">202607</text>
+<text x="112.8" y="117.5" font-size="12.5" fill="#1f2a33">D02</text>
+<text x="180.2" y="117.5" font-size="12.5" fill="#1f2a33">40</text>
+<line x1="24.0" y1="126.0" x2="243.5" y2="126.0" stroke="#e3e8e4"/>
+<rect x="24.5" y="126.5" width="77.8" height="25" fill="#f6e9e8"/>
+<text x="34.0" y="143.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">202608</text>
+<rect x="103.2" y="126.5" width="66.5" height="25" fill="#f6e9e8"/>
+<text x="112.8" y="143.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">D01</text>
+<rect x="170.8" y="126.5" width="72.2" height="25" fill="#f6e9e8"/>
+<text x="180.2" y="143.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">100</text>
+<line x1="24.0" y1="152.0" x2="243.5" y2="152.0" stroke="#e3e8e4"/>
+<rect x="24.5" y="152.5" width="77.8" height="25" fill="#f6e9e8"/>
+<text x="34.0" y="169.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">202608</text>
+<rect x="103.2" y="152.5" width="66.5" height="25" fill="#f6e9e8"/>
+<text x="112.8" y="169.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">D02</text>
+<rect x="170.8" y="152.5" width="72.2" height="25" fill="#f6e9e8"/>
+<text x="180.2" y="169.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">60</text>
+<line x1="102.8" y1="74.0" x2="102.8" y2="178.0" stroke="#e3e8e4"/>
+<line x1="170.2" y1="74.0" x2="170.2" y2="178.0" stroke="#e3e8e4"/>
+<text x="24.0" y="210.0" font-size="13" font-weight="700" fill="#17212b">本次上传文件</text>
+<rect x="24.0" y="218.0" width="219.5" height="106.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="24.0" y="218.0" width="78.8" height="28" fill="#3d5257" rx="3"/>
+<text x="34.0" y="236.5" font-size="12.5" font-weight="700" fill="#ffffff">d_period</text>
+<rect x="102.8" y="218.0" width="67.5" height="28" fill="#3d5257"/>
+<text x="112.8" y="236.5" font-size="12.5" font-weight="700" fill="#ffffff">d_dept</text>
+<rect x="170.2" y="218.0" width="73.2" height="28" fill="#3d5257" rx="3"/>
+<text x="180.2" y="236.5" font-size="12.5" font-weight="700" fill="#ffffff">m_value</text>
+<rect x="24.5" y="246.5" width="77.8" height="25" fill="#e2f3e7"/>
+<text x="34.0" y="263.5" font-size="12.5" fill="#1d5e35">202608</text>
+<rect x="103.2" y="246.5" width="66.5" height="25" fill="#e2f3e7"/>
+<text x="112.8" y="263.5" font-size="12.5" fill="#1d5e35">D01</text>
+<rect x="170.8" y="246.5" width="72.2" height="25" fill="#e2f3e7"/>
+<text x="180.2" y="263.5" font-size="12.5" fill="#1d5e35">110</text>
+<line x1="24.0" y1="272.0" x2="243.5" y2="272.0" stroke="#e3e8e4"/>
+<rect x="24.5" y="272.5" width="77.8" height="25" fill="#e2f3e7"/>
+<text x="34.0" y="289.5" font-size="12.5" fill="#1d5e35">202608</text>
+<rect x="103.2" y="272.5" width="66.5" height="25" fill="#e2f3e7"/>
+<text x="112.8" y="289.5" font-size="12.5" fill="#1d5e35">D02</text>
+<rect x="170.8" y="272.5" width="72.2" height="25" fill="#e2f3e7"/>
+<text x="180.2" y="289.5" font-size="12.5" fill="#1d5e35">65</text>
+<line x1="24.0" y1="298.0" x2="243.5" y2="298.0" stroke="#e3e8e4"/>
+<rect x="24.5" y="298.5" width="77.8" height="25" fill="#e2f3e7"/>
+<text x="34.0" y="315.5" font-size="12.5" fill="#1d5e35">202608</text>
+<rect x="103.2" y="298.5" width="66.5" height="25" fill="#e2f3e7"/>
+<text x="112.8" y="315.5" font-size="12.5" fill="#1d5e35">D03</text>
+<rect x="170.8" y="298.5" width="72.2" height="25" fill="#e2f3e7"/>
+<text x="180.2" y="315.5" font-size="12.5" fill="#1d5e35">20</text>
+<line x1="102.8" y1="246.0" x2="102.8" y2="324.0" stroke="#e3e8e4"/>
+<line x1="170.2" y1="246.0" x2="170.2" y2="324.0" stroke="#e3e8e4"/>
+<rect x="287.5" y="134.0" width="237.9" height="80.0" fill="#fff6ef" stroke="#d15b2a" stroke-width="1.4" rx="7"/>
+<text x="301.5" y="158.0" font-size="13" font-weight="700" fill="#a8431a">service.append_with_overwrite</text>
+<text x="301.5" y="180.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">overwrite_conditions:</text>
+<text x="301.5" y="197.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">  {&quot;d_period&quot;: &quot;202608&quot;}</text>
+<text x="569.4" y="98.0" font-size="13" font-weight="700" fill="#17212b">存量文件（执行后，原位更新）</text>
+<rect x="569.4" y="106.0" width="219.5" height="158.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="569.4" y="106.0" width="78.8" height="28" fill="#3d5257" rx="3"/>
+<text x="579.4" y="124.5" font-size="12.5" font-weight="700" fill="#ffffff">d_period</text>
+<rect x="648.2" y="106.0" width="67.5" height="28" fill="#3d5257"/>
+<text x="658.2" y="124.5" font-size="12.5" font-weight="700" fill="#ffffff">d_dept</text>
+<rect x="715.7" y="106.0" width="73.2" height="28" fill="#3d5257" rx="3"/>
+<text x="725.7" y="124.5" font-size="12.5" font-weight="700" fill="#ffffff">m_value</text>
+<text x="579.4" y="151.5" font-size="12.5" fill="#1f2a33">202607</text>
+<text x="658.2" y="151.5" font-size="12.5" fill="#1f2a33">D01</text>
+<text x="725.7" y="151.5" font-size="12.5" fill="#1f2a33">90</text>
+<line x1="569.4" y1="160.0" x2="788.9" y2="160.0" stroke="#e3e8e4"/>
+<text x="579.4" y="177.5" font-size="12.5" fill="#1f2a33">202607</text>
+<text x="658.2" y="177.5" font-size="12.5" fill="#1f2a33">D02</text>
+<text x="725.7" y="177.5" font-size="12.5" fill="#1f2a33">40</text>
+<line x1="569.4" y1="186.0" x2="788.9" y2="186.0" stroke="#e3e8e4"/>
+<rect x="569.9" y="186.5" width="77.8" height="25" fill="#e2f3e7"/>
+<text x="579.4" y="203.5" font-size="12.5" fill="#1d5e35">202608</text>
+<rect x="648.7" y="186.5" width="66.5" height="25" fill="#e2f3e7"/>
+<text x="658.2" y="203.5" font-size="12.5" fill="#1d5e35">D01</text>
+<rect x="716.2" y="186.5" width="72.2" height="25" fill="#e2f3e7"/>
+<text x="725.7" y="203.5" font-size="12.5" fill="#1d5e35">110</text>
+<line x1="569.4" y1="212.0" x2="788.9" y2="212.0" stroke="#e3e8e4"/>
+<rect x="569.9" y="212.5" width="77.8" height="25" fill="#e2f3e7"/>
+<text x="579.4" y="229.5" font-size="12.5" fill="#1d5e35">202608</text>
+<rect x="648.7" y="212.5" width="66.5" height="25" fill="#e2f3e7"/>
+<text x="658.2" y="229.5" font-size="12.5" fill="#1d5e35">D02</text>
+<rect x="716.2" y="212.5" width="72.2" height="25" fill="#e2f3e7"/>
+<text x="725.7" y="229.5" font-size="12.5" fill="#1d5e35">65</text>
+<line x1="569.4" y1="238.0" x2="788.9" y2="238.0" stroke="#e3e8e4"/>
+<rect x="569.9" y="238.5" width="77.8" height="25" fill="#e2f3e7"/>
+<text x="579.4" y="255.5" font-size="12.5" fill="#1d5e35">202608</text>
+<rect x="648.7" y="238.5" width="66.5" height="25" fill="#e2f3e7"/>
+<text x="658.2" y="255.5" font-size="12.5" fill="#1d5e35">D03</text>
+<rect x="716.2" y="238.5" width="72.2" height="25" fill="#e2f3e7"/>
+<text x="725.7" y="255.5" font-size="12.5" fill="#1d5e35">20</text>
+<line x1="648.2" y1="134.0" x2="648.2" y2="264.0" stroke="#e3e8e4"/>
+<line x1="715.7" y1="134.0" x2="715.7" y2="264.0" stroke="#e3e8e4"/>
+<rect x="24.0" y="339.0" width="14" height="14" fill="#e2f3e7" stroke="#2f7a4b" rx="2"/>
+<text x="44.0" y="350.0" font-size="12" fill="#5d6975">本次上传的数据</text>
+<rect x="150.0" y="339.0" width="14" height="14" fill="#f6e9e8" stroke="#a7a2a1" rx="2"/>
+<text x="170.0" y="350.0" font-size="12" fill="#5d6975">被覆盖删除的旧数据</text>
+<text x="24" y="374.0" font-size="12" fill="#5d6975">先删除存量中满足条件的旧数据（202608），再追加上传数据；其他期间（202607）保持不变。重复执行结果相同。</text>
+</svg>

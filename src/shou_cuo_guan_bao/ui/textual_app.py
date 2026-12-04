@@ -37,7 +37,7 @@ from shou_cuo_guan_bao.utils import (
 from shou_cuo_guan_bao.utils.io_dataframe_excel import read_excel
 
 SETTINGS_PATH = Path(os.getenv("LOCALAPPDATA", Path.home())) / "手搓管报" / "ui-settings.json"
-USER_GUIDE_PATH = Path(__file__).with_name("user_guide.html")
+USER_GUIDE_URL = f"https://github.com/{GITHUB_REPO}/blob/main/docs/user-guide.md"
 APP_THEME_NAME = "paper"
 APP_THEME = Theme(
     name=APP_THEME_NAME,
@@ -497,11 +497,8 @@ class ScheduleApp(App[None]):
         self.query_one("#run", Button).disabled = disabled
 
     def _open_user_guide(self) -> None:
-        if not USER_GUIDE_PATH.is_file():
-            self.notify("未找到使用说明文件", severity="error")
-            return
         try:
-            opened = webbrowser.open(USER_GUIDE_PATH.as_uri())
+            opened = webbrowser.open(USER_GUIDE_URL)
         except webbrowser.Error:
             opened = False
         if not opened:

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="372" viewBox="0 0 830 372" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d15b2a"/></marker></defs>
+<rect x="0.5" y="0.5" width="829" height="371" fill="#fbfcfa" stroke="#d7ddd8" rx="8"/>
+<path d="M309.5,86.0 C324.5,86.0 324.5,148.0 339.5,148.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M274.4,219.0 C306.9,219.0 306.9,148.0 339.5,148.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M573.7,148.0 C588.7,148.0 588.7,159.0 603.7,159.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="24.0" y="38.0" font-size="13" font-weight="700" fill="#17212b">原始数据</text>
+<rect x="24.0" y="46.0" width="279.5" height="80.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="24.0" y="46.0" width="61.5" height="28" fill="#a3abaf" rx="3"/>
+<text x="34.0" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">凭证号</text>
+<rect x="85.5" y="46.0" width="74.0" height="28" fill="#2f6390"/>
+<text x="95.5" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">公司编码</text>
+<rect x="159.5" y="46.0" width="74.0" height="28" fill="#2f6390"/>
+<text x="169.5" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">本币金额</text>
+<rect x="233.5" y="46.0" width="70.0" height="28" fill="#a3abaf" rx="3"/>
+<text x="243.5" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">摘要</text>
+<rect x="24.5" y="74.5" width="60.5" height="25" fill="#f3f4f3"/>
+<text x="34.0" y="91.5" font-size="12.5" fill="#a3abaf">V001</text>
+<rect x="86.0" y="74.5" width="73.0" height="25" fill="#e5effa"/>
+<text x="95.5" y="91.5" font-size="12.5" fill="#1d4d7a">C01</text>
+<rect x="160.0" y="74.5" width="73.0" height="25" fill="#e5effa"/>
+<text x="169.5" y="91.5" font-size="12.5" fill="#1d4d7a">1200</text>
+<rect x="234.0" y="74.5" width="69.0" height="25" fill="#f3f4f3"/>
+<text x="243.5" y="91.5" font-size="12.5" fill="#a3abaf">办公用品</text>
+<line x1="24.0" y1="100.0" x2="303.5" y2="100.0" stroke="#e3e8e4"/>
+<rect x="24.5" y="100.5" width="60.5" height="25" fill="#f3f4f3"/>
+<text x="34.0" y="117.5" font-size="12.5" fill="#a3abaf">V002</text>
+<rect x="86.0" y="100.5" width="73.0" height="25" fill="#e5effa"/>
+<text x="95.5" y="117.5" font-size="12.5" fill="#1d4d7a">C02</text>
+<rect x="160.0" y="100.5" width="73.0" height="25" fill="#e5effa"/>
+<text x="169.5" y="117.5" font-size="12.5" fill="#1d4d7a">350.5</text>
+<rect x="234.0" y="100.5" width="69.0" height="25" fill="#f3f4f3"/>
+<text x="243.5" y="117.5" font-size="12.5" fill="#a3abaf">差旅报销</text>
+<line x1="85.5" y1="74.0" x2="85.5" y2="126.0" stroke="#e3e8e4"/>
+<line x1="159.5" y1="74.0" x2="159.5" y2="126.0" stroke="#e3e8e4"/>
+<line x1="233.5" y1="74.0" x2="233.5" y2="126.0" stroke="#e3e8e4"/>
+<text x="59.1" y="158.0" font-size="13" font-weight="700" fill="#17212b">规则表（field_name = 数据源A）</text>
+<rect x="59.1" y="166.0" width="209.2" height="106.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="59.1" y="166.0" width="80.0" height="28" fill="#3d5257" rx="3"/>
+<text x="69.1" y="184.5" font-size="12.5" font-weight="700" fill="#ffffff">standard</text>
+<rect x="139.1" y="166.0" width="70.0" height="28" fill="#2f6390"/>
+<text x="149.1" y="184.5" font-size="12.5" font-weight="700" fill="#ffffff">数据源A</text>
+<rect x="209.1" y="166.0" width="59.3" height="28" fill="#3d5257" rx="3"/>
+<text x="219.1" y="184.5" font-size="12.5" font-weight="700" fill="#ffffff">dtype</text>
+<text x="69.1" y="211.5" font-size="12.5" fill="#1f2a33">period</text>
+<rect x="139.6" y="194.5" width="69.0" height="25" fill="#e5effa"/>
+<text x="149.1" y="211.5" font-size="12.5" fill="#a3abaf" font-style="italic">空</text>
+<text x="219.1" y="211.5" font-size="12.5" fill="#1f2a33">string</text>
+<line x1="59.1" y1="220.0" x2="268.4" y2="220.0" stroke="#e3e8e4"/>
+<text x="69.1" y="237.5" font-size="12.5" fill="#1f2a33">entity</text>
+<rect x="139.6" y="220.5" width="69.0" height="25" fill="#e5effa"/>
+<text x="149.1" y="237.5" font-size="12.5" fill="#1d4d7a">公司编码</text>
+<text x="219.1" y="237.5" font-size="12.5" fill="#1f2a33">string</text>
+<line x1="59.1" y1="246.0" x2="268.4" y2="246.0" stroke="#e3e8e4"/>
+<text x="69.1" y="263.5" font-size="12.5" fill="#1f2a33">amount</text>
+<rect x="139.6" y="246.5" width="69.0" height="25" fill="#e5effa"/>
+<text x="149.1" y="263.5" font-size="12.5" fill="#1d4d7a">本币金额</text>
+<text x="219.1" y="263.5" font-size="12.5" fill="#1f2a33">float</text>
+<line x1="139.1" y1="194.0" x2="139.1" y2="272.0" stroke="#e3e8e4"/>
+<line x1="209.1" y1="194.0" x2="209.1" y2="272.0" stroke="#e3e8e4"/>
+<rect x="347.5" y="99.5" width="220.2" height="97.0" fill="#fff6ef" stroke="#d15b2a" stroke-width="1.4" rx="7"/>
+<text x="361.5" y="123.5" font-size="13" font-weight="700" fill="#a8431a">service.standardize_columns</text>
+<text x="361.5" y="145.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">field_name: &quot;数据源A&quot;</text>
+<text x="361.5" y="162.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">按 standard 改名、排序</text>
+<text x="361.5" y="179.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">按 dtype 转换类型</text>
+<text x="611.7" y="111.0" font-size="13" font-weight="700" fill="#17212b">处理后：标准字段</text>
+<rect x="611.7" y="119.0" width="194.0" height="80.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="611.7" y="119.0" width="63.3" height="28" fill="#2f7a4b" rx="3"/>
+<text x="621.7" y="137.5" font-size="12.5" font-weight="700" fill="#ffffff">period</text>
+<rect x="675.0" y="119.0" width="63.3" height="28" fill="#3d5257"/>
+<text x="685.0" y="137.5" font-size="12.5" font-weight="700" fill="#ffffff">entity</text>
+<rect x="738.2" y="119.0" width="67.5" height="28" fill="#3d5257" rx="3"/>
+<text x="748.2" y="137.5" font-size="12.5" font-weight="700" fill="#ffffff">amount</text>
+<rect x="612.2" y="147.5" width="62.3" height="25" fill="#e2f3e7"/>
+<text x="621.7" y="164.5" font-size="12.5" fill="#a3abaf" font-style="italic">空</text>
+<text x="685.0" y="164.5" font-size="12.5" fill="#1f2a33">C01</text>
+<text x="748.2" y="164.5" font-size="12.5" fill="#1f2a33">1200</text>
+<line x1="611.7" y1="173.0" x2="805.7" y2="173.0" stroke="#e3e8e4"/>
+<rect x="612.2" y="173.5" width="62.3" height="25" fill="#e2f3e7"/>
+<text x="621.7" y="190.5" font-size="12.5" fill="#a3abaf" font-style="italic">空</text>
+<text x="685.0" y="190.5" font-size="12.5" fill="#1f2a33">C02</text>
+<text x="748.2" y="190.5" font-size="12.5" fill="#1f2a33">350.5</text>
+<line x1="675.0" y1="147.0" x2="675.0" y2="199.0" stroke="#e3e8e4"/>
+<line x1="738.2" y1="147.0" x2="738.2" y2="199.0" stroke="#e3e8e4"/>
+<rect x="24.0" y="287.0" width="14" height="14" fill="#e2f3e7" stroke="#2f7a4b" rx="2"/>
+<text x="44.0" y="298.0" font-size="12" fill="#5d6975">新增 / 写入的数据</text>
+<rect x="164.9" y="287.0" width="14" height="14" fill="#e5effa" stroke="#2f6390" rx="2"/>
+<text x="184.9" y="298.0" font-size="12" fill="#5d6975">参与匹配 / 命中的数据</text>
+<rect x="329.8" y="287.0" width="14" height="14" fill="#f3f4f3" stroke="#a3abaf" rx="2"/>
+<text x="349.8" y="298.0" font-size="12" fill="#5d6975">不进入结果</text>
+<text x="24" y="322.0" font-size="12" fill="#5d6975">规则表中没有对应来源列的标准字段（period）会新建为空列；未写入规则表的原始列（凭证号、摘要）被舍弃。</text>
+<text x="24" y="342.0" font-size="12" fill="#5d6975">amount 的 dtype=float，文本 1200、350.5 被转为数值。</text>
+</svg>

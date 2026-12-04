@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="738" height="300" viewBox="0 0 738 300" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d15b2a"/></marker></defs>
+<rect x="0.5" y="0.5" width="737" height="299" fill="#fbfcfa" stroke="#d7ddd8" rx="8"/>
+<path d="M163.0,86.0 C190.2,86.0 190.2,122.0 217.5,122.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M187.5,193.0 C202.5,193.0 202.5,122.0 217.5,122.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M437.1,122.0 C452.1,122.0 452.1,133.0 467.1,133.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="48.5" y="38.0" font-size="13" font-weight="700" fill="#17212b">文件 1：1月.xlsx</text>
+<rect x="48.5" y="46.0" width="108.5" height="80.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="48.5" y="46.0" width="59.5" height="28" fill="#3d5257" rx="3"/>
+<text x="58.5" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">科目</text>
+<rect x="108.0" y="46.0" width="49.0" height="28" fill="#3d5257" rx="3"/>
+<text x="118.0" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">金额</text>
+<text x="58.5" y="91.5" font-size="12.5" fill="#1f2a33">ACC01</text>
+<text x="118.0" y="91.5" font-size="12.5" fill="#1f2a33">100</text>
+<line x1="48.5" y1="100.0" x2="157.0" y2="100.0" stroke="#e3e8e4"/>
+<text x="58.5" y="117.5" font-size="12.5" fill="#1f2a33">ACC02</text>
+<text x="118.0" y="117.5" font-size="12.5" fill="#1f2a33">50</text>
+<line x1="108.0" y1="74.0" x2="108.0" y2="126.0" stroke="#e3e8e4"/>
+<text x="24.0" y="158.0" font-size="13" font-weight="700" fill="#17212b">文件 2：2月.xlsx</text>
+<rect x="24.0" y="166.0" width="157.5" height="54.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="24.0" y="166.0" width="59.5" height="28" fill="#3d5257" rx="3"/>
+<text x="34.0" y="184.5" font-size="12.5" font-weight="700" fill="#ffffff">科目</text>
+<rect x="83.5" y="166.0" width="49.0" height="28" fill="#3d5257"/>
+<text x="93.5" y="184.5" font-size="12.5" font-weight="700" fill="#ffffff">金额</text>
+<rect x="132.5" y="166.0" width="49.0" height="28" fill="#2f6390" rx="3"/>
+<text x="142.5" y="184.5" font-size="12.5" font-weight="700" fill="#ffffff">备注</text>
+<text x="34.0" y="211.5" font-size="12.5" fill="#1f2a33">ACC01</text>
+<text x="93.5" y="211.5" font-size="12.5" fill="#1f2a33">120</text>
+<rect x="133.0" y="194.5" width="48.0" height="25" fill="#e5effa"/>
+<text x="142.5" y="211.5" font-size="12.5" fill="#1d4d7a">补录</text>
+<line x1="83.5" y1="194.0" x2="83.5" y2="220.0" stroke="#e3e8e4"/>
+<line x1="132.5" y1="194.0" x2="132.5" y2="220.0" stroke="#e3e8e4"/>
+<rect x="225.5" y="82.0" width="205.6" height="80.0" fill="#fff6ef" stroke="#d15b2a" stroke-width="1.4" rx="7"/>
+<text x="239.5" y="106.0" font-size="13" font-weight="700" fill="#a8431a">service.concat</text>
+<text x="239.5" y="128.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">source_column: &quot;s_source&quot;</text>
+<text x="239.5" y="145.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">source_values: [&quot;1月&quot;,&quot;2月&quot;]</text>
+<text x="475.1" y="72.0" font-size="13" font-weight="700" fill="#17212b">处理后：上下拼接</text>
+<rect x="475.1" y="80.0" width="239.0" height="106.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="475.1" y="80.0" width="59.5" height="28" fill="#3d5257" rx="3"/>
+<text x="485.1" y="98.5" font-size="12.5" font-weight="700" fill="#ffffff">科目</text>
+<rect x="534.6" y="80.0" width="49.0" height="28" fill="#3d5257"/>
+<text x="544.6" y="98.5" font-size="12.5" font-weight="700" fill="#ffffff">金额</text>
+<rect x="583.6" y="80.0" width="81.5" height="28" fill="#2f7a4b"/>
+<text x="593.6" y="98.5" font-size="12.5" font-weight="700" fill="#ffffff">s_source</text>
+<rect x="665.1" y="80.0" width="49.0" height="28" fill="#3d5257" rx="3"/>
+<text x="675.1" y="98.5" font-size="12.5" font-weight="700" fill="#ffffff">备注</text>
+<text x="485.1" y="125.5" font-size="12.5" fill="#1f2a33">ACC01</text>
+<text x="544.6" y="125.5" font-size="12.5" fill="#1f2a33">100</text>
+<rect x="584.1" y="108.5" width="80.5" height="25" fill="#e2f3e7"/>
+<text x="593.6" y="125.5" font-size="12.5" fill="#1d5e35">1月</text>
+<text x="675.1" y="125.5" font-size="12.5" fill="#a3abaf" font-style="italic">空</text>
+<line x1="475.1" y1="134.0" x2="714.1" y2="134.0" stroke="#e3e8e4"/>
+<text x="485.1" y="151.5" font-size="12.5" fill="#1f2a33">ACC02</text>
+<text x="544.6" y="151.5" font-size="12.5" fill="#1f2a33">50</text>
+<rect x="584.1" y="134.5" width="80.5" height="25" fill="#e2f3e7"/>
+<text x="593.6" y="151.5" font-size="12.5" fill="#1d5e35">1月</text>
+<text x="675.1" y="151.5" font-size="12.5" fill="#a3abaf" font-style="italic">空</text>
+<line x1="475.1" y1="160.0" x2="714.1" y2="160.0" stroke="#e3e8e4"/>
+<text x="485.1" y="177.5" font-size="12.5" fill="#1f2a33">ACC01</text>
+<text x="544.6" y="177.5" font-size="12.5" fill="#1f2a33">120</text>
+<rect x="584.1" y="160.5" width="80.5" height="25" fill="#e2f3e7"/>
+<text x="593.6" y="177.5" font-size="12.5" fill="#1d5e35">2月</text>
+<text x="675.1" y="177.5" font-size="12.5" fill="#1f2a33">补录</text>
+<line x1="534.6" y1="108.0" x2="534.6" y2="186.0" stroke="#e3e8e4"/>
+<line x1="583.6" y1="108.0" x2="583.6" y2="186.0" stroke="#e3e8e4"/>
+<line x1="665.1" y1="108.0" x2="665.1" y2="186.0" stroke="#e3e8e4"/>
+<rect x="24.0" y="235.0" width="14" height="14" fill="#e2f3e7" stroke="#2f7a4b" rx="2"/>
+<text x="44.0" y="246.0" font-size="12" fill="#5d6975">新增 / 写入的数据</text>
+<rect x="164.9" y="235.0" width="14" height="14" fill="#e5effa" stroke="#2f6390" rx="2"/>
+<text x="184.9" y="246.0" font-size="12" fill="#5d6975">参与匹配 / 命中的数据</text>
+<text x="24" y="270.0" font-size="12" fill="#5d6975">各文件按列名对齐拼接；某个文件缺少的列（1月没有“备注”）自动补空。</text>
+</svg>

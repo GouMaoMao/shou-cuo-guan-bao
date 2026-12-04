@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="943" height="378" viewBox="0 0 943 378" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d15b2a"/></marker></defs>
+<rect x="0.5" y="0.5" width="942" height="377" fill="#fbfcfa" stroke="#d7ddd8" rx="8"/>
+<path d="M189.5,99.0 C204.5,99.0 204.5,161.0 219.5,161.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M189.5,245.0 C204.5,245.0 204.5,161.0 219.5,161.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M465.7,161.0 C480.7,161.0 480.7,172.0 495.7,172.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="24.0" y="38.0" font-size="13" font-weight="700" fill="#17212b">first（旧版）</text>
+<rect x="24.0" y="46.0" width="159.5" height="106.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="24.0" y="46.0" width="61.5" height="28" fill="#3d5257" rx="3"/>
+<text x="34.0" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">凭证号</text>
+<rect x="85.5" y="46.0" width="49.0" height="28" fill="#3d5257"/>
+<text x="95.5" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">科目</text>
+<rect x="134.5" y="46.0" width="49.0" height="28" fill="#3d5257" rx="3"/>
+<text x="144.5" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">金额</text>
+<text x="34.0" y="91.5" font-size="12.5" fill="#1f2a33">V01</text>
+<text x="95.5" y="91.5" font-size="12.5" fill="#1f2a33">6601</text>
+<text x="144.5" y="91.5" font-size="12.5" fill="#1f2a33">100</text>
+<line x1="24.0" y1="100.0" x2="183.5" y2="100.0" stroke="#e3e8e4"/>
+<text x="34.0" y="117.5" font-size="12.5" fill="#1f2a33">V02</text>
+<text x="95.5" y="117.5" font-size="12.5" fill="#1f2a33">6602</text>
+<text x="144.5" y="117.5" font-size="12.5" fill="#1f2a33">200</text>
+<line x1="24.0" y1="126.0" x2="183.5" y2="126.0" stroke="#e3e8e4"/>
+<text x="34.0" y="143.5" font-size="12.5" fill="#1f2a33">V03</text>
+<text x="95.5" y="143.5" font-size="12.5" fill="#1f2a33">6603</text>
+<text x="144.5" y="143.5" font-size="12.5" fill="#1f2a33">300</text>
+<line x1="85.5" y1="74.0" x2="85.5" y2="152.0" stroke="#e3e8e4"/>
+<line x1="134.5" y1="74.0" x2="134.5" y2="152.0" stroke="#e3e8e4"/>
+<text x="24.0" y="184.0" font-size="13" font-weight="700" fill="#17212b">second（新版）</text>
+<rect x="24.0" y="192.0" width="159.5" height="106.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="24.0" y="192.0" width="61.5" height="28" fill="#3d5257" rx="3"/>
+<text x="34.0" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">凭证号</text>
+<rect x="85.5" y="192.0" width="49.0" height="28" fill="#3d5257"/>
+<text x="95.5" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">科目</text>
+<rect x="134.5" y="192.0" width="49.0" height="28" fill="#3d5257" rx="3"/>
+<text x="144.5" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">金额</text>
+<text x="34.0" y="237.5" font-size="12.5" fill="#1f2a33">V01</text>
+<text x="95.5" y="237.5" font-size="12.5" fill="#1f2a33">6601</text>
+<text x="144.5" y="237.5" font-size="12.5" fill="#1f2a33">100</text>
+<line x1="24.0" y1="246.0" x2="183.5" y2="246.0" stroke="#e3e8e4"/>
+<text x="34.0" y="263.5" font-size="12.5" fill="#1f2a33">V02</text>
+<text x="95.5" y="263.5" font-size="12.5" fill="#1f2a33">6602</text>
+<text x="144.5" y="263.5" font-size="12.5" fill="#1f2a33">250</text>
+<line x1="24.0" y1="272.0" x2="183.5" y2="272.0" stroke="#e3e8e4"/>
+<text x="34.0" y="289.5" font-size="12.5" fill="#1f2a33">V04</text>
+<text x="95.5" y="289.5" font-size="12.5" fill="#1f2a33">6604</text>
+<text x="144.5" y="289.5" font-size="12.5" fill="#1f2a33">400</text>
+<line x1="85.5" y1="220.0" x2="85.5" y2="298.0" stroke="#e3e8e4"/>
+<line x1="134.5" y1="220.0" x2="134.5" y2="298.0" stroke="#e3e8e4"/>
+<rect x="227.5" y="121.0" width="232.2" height="80.0" fill="#fff6ef" stroke="#d15b2a" stroke-width="1.4" rx="7"/>
+<text x="241.5" y="145.0" font-size="13" font-weight="700" fill="#a8431a">service.diff_by_row_to_excel</text>
+<text x="241.5" y="167.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">join_keys: [&quot;凭证号&quot;]</text>
+<text x="241.5" y="184.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">output_file_path: &quot;差异.xlsx&quot;</text>
+<text x="503.7" y="111.0" font-size="13" font-weight="700" fill="#17212b">输出：差异(增1_删1_改1).xlsx</text>
+<rect x="503.7" y="119.0" width="415.5" height="106.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="503.7" y="119.0" width="74.0" height="28" fill="#2f6390" rx="3"/>
+<text x="513.7" y="137.5" font-size="12.5" font-weight="700" fill="#ffffff">差异类型</text>
+<rect x="577.7" y="119.0" width="61.5" height="28" fill="#3d5257"/>
+<text x="587.7" y="137.5" font-size="12.5" font-weight="700" fill="#ffffff">凭证号</text>
+<rect x="639.2" y="119.0" width="70.0" height="28" fill="#3d5257"/>
+<text x="649.2" y="137.5" font-size="12.5" font-weight="700" fill="#ffffff">旧_科目</text>
+<rect x="709.2" y="119.0" width="70.0" height="28" fill="#3d5257"/>
+<text x="719.2" y="137.5" font-size="12.5" font-weight="700" fill="#ffffff">旧_金额</text>
+<rect x="779.2" y="119.0" width="70.0" height="28" fill="#3d5257"/>
+<text x="789.2" y="137.5" font-size="12.5" font-weight="700" fill="#ffffff">新_科目</text>
+<rect x="849.2" y="119.0" width="70.0" height="28" fill="#3d5257" rx="3"/>
+<text x="859.2" y="137.5" font-size="12.5" font-weight="700" fill="#ffffff">新_金额</text>
+<rect x="504.2" y="147.5" width="73.0" height="25" fill="#e5effa"/>
+<text x="513.7" y="164.5" font-size="12.5" fill="#1d4d7a">改</text>
+<text x="587.7" y="164.5" font-size="12.5" fill="#1f2a33">V02</text>
+<text x="649.2" y="164.5" font-size="12.5" fill="#1f2a33">6602</text>
+<rect x="709.7" y="147.5" width="69.0" height="25" fill="#fff2b8"/>
+<text x="719.2" y="164.5" font-size="12.5" fill="#5a4500">200</text>
+<text x="789.2" y="164.5" font-size="12.5" fill="#1f2a33">6602</text>
+<rect x="849.7" y="147.5" width="69.0" height="25" fill="#fff2b8"/>
+<text x="859.2" y="164.5" font-size="12.5" fill="#5a4500">250</text>
+<line x1="503.7" y1="173.0" x2="919.2" y2="173.0" stroke="#e3e8e4"/>
+<rect x="504.2" y="173.5" width="73.0" height="25" fill="#e5effa"/>
+<text x="513.7" y="190.5" font-size="12.5" fill="#1d4d7a">删</text>
+<text x="587.7" y="190.5" font-size="12.5" fill="#1f2a33">V03</text>
+<text x="649.2" y="190.5" font-size="12.5" fill="#1f2a33">6603</text>
+<text x="719.2" y="190.5" font-size="12.5" fill="#1f2a33">300</text>
+<text x="789.2" y="190.5" font-size="12.5" fill="#a3abaf" font-style="italic">空</text>
+<text x="859.2" y="190.5" font-size="12.5" fill="#a3abaf" font-style="italic">空</text>
+<line x1="503.7" y1="199.0" x2="919.2" y2="199.0" stroke="#e3e8e4"/>
+<rect x="504.2" y="199.5" width="73.0" height="25" fill="#e5effa"/>
+<text x="513.7" y="216.5" font-size="12.5" fill="#1d4d7a">增</text>
+<text x="587.7" y="216.5" font-size="12.5" fill="#1f2a33">V04</text>
+<text x="649.2" y="216.5" font-size="12.5" fill="#a3abaf" font-style="italic">空</text>
+<text x="719.2" y="216.5" font-size="12.5" fill="#a3abaf" font-style="italic">空</text>
+<text x="789.2" y="216.5" font-size="12.5" fill="#1f2a33">6604</text>
+<text x="859.2" y="216.5" font-size="12.5" fill="#1f2a33">400</text>
+<line x1="577.7" y1="147.0" x2="577.7" y2="225.0" stroke="#e3e8e4"/>
+<line x1="639.2" y1="147.0" x2="639.2" y2="225.0" stroke="#e3e8e4"/>
+<line x1="709.2" y1="147.0" x2="709.2" y2="225.0" stroke="#e3e8e4"/>
+<line x1="779.2" y1="147.0" x2="779.2" y2="225.0" stroke="#e3e8e4"/>
+<line x1="849.2" y1="147.0" x2="849.2" y2="225.0" stroke="#e3e8e4"/>
+<rect x="24.0" y="313.0" width="14" height="14" fill="#fff2b8" stroke="#b08a00" rx="2"/>
+<text x="44.0" y="324.0" font-size="12" fill="#5d6975">被修改的值</text>
+<rect x="126.0" y="313.0" width="14" height="14" fill="#e5effa" stroke="#2f6390" rx="2"/>
+<text x="146.0" y="324.0" font-size="12" fill="#5d6975">参与匹配 / 命中的数据</text>
+<text x="24" y="348.0" font-size="12" fill="#5d6975">按 join_keys 把新旧记录配对：两边都有 = 改，只在新版 = 增，只在旧版 = 删。文件名自动附加增删改数量。</text>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="430" viewBox="0 0 930 430" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d15b2a"/></marker></defs>
+<rect x="0.5" y="0.5" width="929" height="429" fill="#fbfcfa" stroke="#d7ddd8" rx="8"/>
+<path d="M338.0,112.0 C353.0,112.0 353.0,187.0 368.0,187.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M267.8,284.0 C317.9,284.0 317.9,187.0 368.0,187.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M648.3,187.0 C663.3,187.0 663.3,198.0 678.3,198.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="24.0" y="38.0" font-size="13" font-weight="700" fill="#17212b">明细数据</text>
+<rect x="24.0" y="46.0" width="308.0" height="132.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="24.0" y="46.0" width="78.8" height="28" fill="#3d5257" rx="3"/>
+<text x="34.0" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">d_period</text>
+<rect x="102.8" y="46.0" width="67.5" height="28" fill="#3d5257"/>
+<text x="112.8" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">d_dept</text>
+<rect x="170.2" y="46.0" width="88.5" height="28" fill="#a3abaf"/>
+<text x="180.2" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">d_account</text>
+<rect x="258.8" y="46.0" width="73.2" height="28" fill="#3d5257" rx="3"/>
+<text x="268.8" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">m_value</text>
+<rect x="24.5" y="74.5" width="77.8" height="25" fill="#f6e9e8"/>
+<text x="34.0" y="91.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">202607</text>
+<rect x="103.2" y="74.5" width="66.5" height="25" fill="#f6e9e8"/>
+<text x="112.8" y="91.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">D01</text>
+<rect x="170.8" y="74.5" width="87.5" height="25" fill="#f6e9e8"/>
+<text x="180.2" y="91.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">ACC05.01</text>
+<rect x="259.2" y="74.5" width="72.2" height="25" fill="#f6e9e8"/>
+<text x="268.8" y="91.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">90</text>
+<line x1="24.0" y1="100.0" x2="332.0" y2="100.0" stroke="#e3e8e4"/>
+<text x="34.0" y="117.5" font-size="12.5" fill="#1f2a33">202608</text>
+<text x="112.8" y="117.5" font-size="12.5" fill="#1f2a33">D01</text>
+<rect x="170.8" y="100.5" width="87.5" height="25" fill="#f3f4f3"/>
+<text x="180.2" y="117.5" font-size="12.5" fill="#a3abaf">ACC05.01</text>
+<text x="268.8" y="117.5" font-size="12.5" fill="#1f2a33">100</text>
+<line x1="24.0" y1="126.0" x2="332.0" y2="126.0" stroke="#e3e8e4"/>
+<text x="34.0" y="143.5" font-size="12.5" fill="#1f2a33">202608</text>
+<text x="112.8" y="143.5" font-size="12.5" fill="#1f2a33">D01</text>
+<rect x="170.8" y="126.5" width="87.5" height="25" fill="#f3f4f3"/>
+<text x="180.2" y="143.5" font-size="12.5" fill="#a3abaf">ACC05.02</text>
+<text x="268.8" y="143.5" font-size="12.5" fill="#1f2a33">30</text>
+<line x1="24.0" y1="152.0" x2="332.0" y2="152.0" stroke="#e3e8e4"/>
+<text x="34.0" y="169.5" font-size="12.5" fill="#1f2a33">202608</text>
+<text x="112.8" y="169.5" font-size="12.5" fill="#1f2a33">D02</text>
+<rect x="170.8" y="152.5" width="87.5" height="25" fill="#f3f4f3"/>
+<text x="180.2" y="169.5" font-size="12.5" fill="#a3abaf">ACC05.01</text>
+<text x="268.8" y="169.5" font-size="12.5" fill="#1f2a33">60</text>
+<line x1="102.8" y1="74.0" x2="102.8" y2="178.0" stroke="#e3e8e4"/>
+<line x1="170.2" y1="74.0" x2="170.2" y2="178.0" stroke="#e3e8e4"/>
+<line x1="258.8" y1="74.0" x2="258.8" y2="178.0" stroke="#e3e8e4"/>
+<text x="94.2" y="210.0" font-size="13" font-weight="700" fill="#17212b">字段说明表（可选）</text>
+<rect x="94.2" y="218.0" width="167.5" height="132.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="94.2" y="218.0" width="84.5" height="28" fill="#3d5257" rx="3"/>
+<text x="104.2" y="236.5" font-size="12.5" font-weight="700" fill="#ffffff">standard</text>
+<rect x="178.8" y="218.0" width="83.0" height="28" fill="#3d5257" rx="3"/>
+<text x="188.8" y="236.5" font-size="12.5" font-weight="700" fill="#ffffff">comments</text>
+<text x="104.2" y="263.5" font-size="12.5" fill="#1f2a33">d_period</text>
+<text x="188.8" y="263.5" font-size="12.5" fill="#1f2a33">期间</text>
+<line x1="94.2" y1="272.0" x2="261.8" y2="272.0" stroke="#e3e8e4"/>
+<text x="104.2" y="289.5" font-size="12.5" fill="#1f2a33">d_dept</text>
+<text x="188.8" y="289.5" font-size="12.5" fill="#1f2a33">部门</text>
+<line x1="94.2" y1="298.0" x2="261.8" y2="298.0" stroke="#e3e8e4"/>
+<text x="104.2" y="315.5" font-size="12.5" fill="#1f2a33">d_account</text>
+<text x="188.8" y="315.5" font-size="12.5" fill="#1f2a33">科目</text>
+<line x1="94.2" y1="324.0" x2="261.8" y2="324.0" stroke="#e3e8e4"/>
+<text x="104.2" y="341.5" font-size="12.5" fill="#1f2a33">m_value</text>
+<text x="188.8" y="341.5" font-size="12.5" fill="#1f2a33">金额</text>
+<line x1="178.8" y1="246.0" x2="178.8" y2="350.0" stroke="#e3e8e4"/>
+<rect x="376.0" y="121.5" width="266.3" height="131.0" fill="#fff6ef" stroke="#d15b2a" stroke-width="1.4" rx="7"/>
+<text x="390.0" y="145.5" font-size="13" font-weight="700" fill="#a8431a">service.filter_group_sum_to_excel</text>
+<text x="390.0" y="167.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">1. conditions: {&quot;d_period&quot;: &quot;202608&quot;}</text>
+<text x="390.0" y="184.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">2. group_sum_params:</text>
+<text x="390.0" y="201.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">   group_by: [&quot;d_period&quot;,&quot;d_dept&quot;]</text>
+<text x="390.0" y="218.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">   sum_by: [&quot;m_value&quot;]</text>
+<text x="390.0" y="235.5" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">3. 写出 Excel，第 2 行为中文说明</text>
+<text x="686.3" y="137.0" font-size="13" font-weight="700" fill="#17212b">输出 Excel（工作表：汇总）</text>
+<rect x="686.3" y="145.0" width="219.5" height="106.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="686.3" y="145.0" width="78.8" height="28" fill="#3d5257" rx="3"/>
+<text x="696.3" y="163.5" font-size="12.5" font-weight="700" fill="#ffffff">d_period</text>
+<rect x="765.0" y="145.0" width="67.5" height="28" fill="#3d5257"/>
+<text x="775.0" y="163.5" font-size="12.5" font-weight="700" fill="#ffffff">d_dept</text>
+<rect x="832.5" y="145.0" width="73.2" height="28" fill="#2f7a4b" rx="3"/>
+<text x="842.5" y="163.5" font-size="12.5" font-weight="700" fill="#ffffff">m_value</text>
+<rect x="686.3" y="173.0" width="78.8" height="26" fill="#eef1ee"/>
+<text x="696.3" y="190.5" font-size="12.5" fill="#5d6975" font-style="italic">期间</text>
+<rect x="765.0" y="173.0" width="67.5" height="26" fill="#eef1ee"/>
+<text x="775.0" y="190.5" font-size="12.5" fill="#5d6975" font-style="italic">部门</text>
+<rect x="832.5" y="173.0" width="73.2" height="26" fill="#eef1ee"/>
+<text x="842.5" y="190.5" font-size="12.5" fill="#5d6975" font-style="italic">金额</text>
+<text x="696.3" y="216.5" font-size="12.5" fill="#1f2a33">202608</text>
+<text x="775.0" y="216.5" font-size="12.5" fill="#1f2a33">D01</text>
+<rect x="833.0" y="199.5" width="72.2" height="25" fill="#e2f3e7"/>
+<text x="842.5" y="216.5" font-size="12.5" fill="#1d5e35">130</text>
+<line x1="686.3" y1="225.0" x2="905.8" y2="225.0" stroke="#e3e8e4"/>
+<text x="696.3" y="242.5" font-size="12.5" fill="#1f2a33">202608</text>
+<text x="775.0" y="242.5" font-size="12.5" fill="#1f2a33">D02</text>
+<rect x="833.0" y="225.5" width="72.2" height="25" fill="#e2f3e7"/>
+<text x="842.5" y="242.5" font-size="12.5" fill="#1d5e35">60</text>
+<line x1="765.0" y1="173.0" x2="765.0" y2="251.0" stroke="#e3e8e4"/>
+<line x1="832.5" y1="173.0" x2="832.5" y2="251.0" stroke="#e3e8e4"/>
+<rect x="24.0" y="365.0" width="14" height="14" fill="#e2f3e7" stroke="#2f7a4b" rx="2"/>
+<text x="44.0" y="376.0" font-size="12" fill="#5d6975">新增 / 写入的数据</text>
+<rect x="164.9" y="365.0" width="14" height="14" fill="#f6e9e8" stroke="#a7a2a1" rx="2"/>
+<text x="184.9" y="376.0" font-size="12" fill="#5d6975">被删除或剔除的行</text>
+<rect x="302.9" y="365.0" width="14" height="14" fill="#f3f4f3" stroke="#a3abaf" rx="2"/>
+<text x="322.9" y="376.0" font-size="12" fill="#5d6975">不进入结果</text>
+<text x="24" y="400.0" font-size="12" fill="#5d6975">d_account 不在 group_by 中，汇总后消失；D01 的 100 + 30 合并为 130。</text>
+</svg>

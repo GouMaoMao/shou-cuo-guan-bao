@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="917" height="665" viewBox="0 0 917 665" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d15b2a"/></marker></defs>
+<rect x="0.5" y="0.5" width="916" height="664" fill="#fbfcfa" stroke="#d7ddd8" rx="8"/>
+<path d="M458.3,302.0 C458.3,309.0 458.3,309.0 458.3,316.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M458.3,443.0 C458.3,461.0 458.3,461.0 458.3,479.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="24.0" y="38.0" font-size="13" font-weight="700" fill="#17212b">输入数据</text>
+<rect x="24.0" y="46.0" width="229.2" height="106.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="24.0" y="46.0" width="88.5" height="28" fill="#2f6390" rx="3"/>
+<text x="34.0" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">s_account</text>
+<rect x="112.5" y="46.0" width="67.5" height="28" fill="#3d5257"/>
+<text x="122.5" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">s_dept</text>
+<rect x="180.0" y="46.0" width="73.2" height="28" fill="#3d5257" rx="3"/>
+<text x="190.0" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">m_value</text>
+<rect x="24.5" y="74.5" width="87.5" height="25" fill="#e5effa"/>
+<text x="34.0" y="91.5" font-size="12.5" fill="#1d4d7a">6601.01</text>
+<text x="122.5" y="91.5" font-size="12.5" fill="#1f2a33">D01</text>
+<text x="190.0" y="91.5" font-size="12.5" fill="#1f2a33">50</text>
+<line x1="24.0" y1="100.0" x2="253.2" y2="100.0" stroke="#e3e8e4"/>
+<rect x="24.5" y="100.5" width="87.5" height="25" fill="#e5effa"/>
+<text x="34.0" y="117.5" font-size="12.5" fill="#1d4d7a">6601.02</text>
+<text x="122.5" y="117.5" font-size="12.5" fill="#1f2a33">D02</text>
+<text x="190.0" y="117.5" font-size="12.5" fill="#1f2a33">30</text>
+<line x1="24.0" y1="126.0" x2="253.2" y2="126.0" stroke="#e3e8e4"/>
+<rect x="24.5" y="126.5" width="87.5" height="25" fill="#f6e9e8"/>
+<text x="34.0" y="143.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">6001</text>
+<rect x="113.0" y="126.5" width="66.5" height="25" fill="#f6e9e8"/>
+<text x="122.5" y="143.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">D01</text>
+<rect x="180.5" y="126.5" width="72.2" height="25" fill="#f6e9e8"/>
+<text x="190.0" y="143.5" font-size="12.5" fill="#a58f8d" text-decoration="line-through">200</text>
+<line x1="112.5" y1="74.0" x2="112.5" y2="152.0" stroke="#e3e8e4"/>
+<line x1="180.0" y1="74.0" x2="180.0" y2="152.0" stroke="#e3e8e4"/>
+<text x="24.0" y="184.0" font-size="13" font-weight="700" fill="#17212b">映射规则表</text>
+<rect x="24.0" y="192.0" width="868.5" height="106.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="24.0" y="192.0" width="127.8" height="28" fill="#3d5257" rx="3"/>
+<text x="34.0" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">order_execution</text>
+<rect x="151.8" y="192.0" width="74.5" height="28" fill="#3d5257"/>
+<text x="161.8" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">priority</text>
+<rect x="226.2" y="192.0" width="108.2" height="28" fill="#3d5257"/>
+<text x="236.2" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">mapping_code</text>
+<rect x="334.5" y="192.0" width="83.0" height="28" fill="#3d5257"/>
+<text x="344.5" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">keep_row</text>
+<rect x="417.5" y="192.0" width="119.5" height="28" fill="#3d5257"/>
+<text x="427.5" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">source_field_1</text>
+<rect x="537.0" y="192.0" width="118.0" height="28" fill="#2f6390"/>
+<text x="547.0" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">source_code_1</text>
+<rect x="655.0" y="192.0" width="119.5" height="28" fill="#3d5257"/>
+<text x="665.0" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">output_field_1</text>
+<rect x="774.5" y="192.0" width="118.0" height="28" fill="#2f7a4b" rx="3"/>
+<text x="784.5" y="210.5" font-size="12.5" font-weight="700" fill="#ffffff">output_code_1</text>
+<text x="34.0" y="237.5" font-size="12.5" fill="#1f2a33">1</text>
+<text x="161.8" y="237.5" font-size="12.5" fill="#1f2a33">1</text>
+<text x="236.2" y="237.5" font-size="12.5" fill="#1f2a33">R01</text>
+<text x="344.5" y="237.5" font-size="12.5" fill="#1f2a33">是</text>
+<text x="427.5" y="237.5" font-size="12.5" fill="#1f2a33">s_account</text>
+<rect x="537.5" y="220.5" width="117.0" height="25" fill="#e5effa"/>
+<text x="547.0" y="237.5" font-size="12.5" fill="#1d4d7a">reg{^6601}</text>
+<text x="665.0" y="237.5" font-size="12.5" fill="#1f2a33">d_account</text>
+<rect x="775.0" y="220.5" width="117.0" height="25" fill="#e2f3e7"/>
+<text x="784.5" y="237.5" font-size="12.5" fill="#1d5e35">ACC05</text>
+<line x1="24.0" y1="246.0" x2="892.5" y2="246.0" stroke="#e3e8e4"/>
+<text x="34.0" y="263.5" font-size="12.5" fill="#1f2a33">1</text>
+<text x="161.8" y="263.5" font-size="12.5" fill="#1f2a33">2</text>
+<text x="236.2" y="263.5" font-size="12.5" fill="#1f2a33">R02</text>
+<text x="344.5" y="263.5" font-size="12.5" fill="#1f2a33">是</text>
+<text x="427.5" y="263.5" font-size="12.5" fill="#1f2a33">s_account</text>
+<rect x="537.5" y="246.5" width="117.0" height="25" fill="#e5effa"/>
+<text x="547.0" y="263.5" font-size="12.5" fill="#1d4d7a">6601.02</text>
+<text x="665.0" y="263.5" font-size="12.5" fill="#1f2a33">d_account</text>
+<rect x="775.0" y="246.5" width="117.0" height="25" fill="#e2f3e7"/>
+<text x="784.5" y="263.5" font-size="12.5" fill="#1d5e35">ACC05.01</text>
+<line x1="24.0" y1="272.0" x2="892.5" y2="272.0" stroke="#e3e8e4"/>
+<text x="34.0" y="289.5" font-size="12.5" fill="#1f2a33">1</text>
+<text x="161.8" y="289.5" font-size="12.5" fill="#1f2a33">1</text>
+<text x="236.2" y="289.5" font-size="12.5" fill="#1f2a33">R03</text>
+<text x="344.5" y="289.5" font-size="12.5" fill="#1f2a33">否</text>
+<text x="427.5" y="289.5" font-size="12.5" fill="#1f2a33">s_account</text>
+<rect x="537.5" y="272.5" width="117.0" height="25" fill="#e5effa"/>
+<text x="547.0" y="289.5" font-size="12.5" fill="#1d4d7a">6001</text>
+<text x="665.0" y="289.5" font-size="12.5" fill="#1f2a33">d_account</text>
+<rect x="775.0" y="272.5" width="117.0" height="25" fill="#e2f3e7"/>
+<text x="784.5" y="289.5" font-size="12.5" fill="#1d5e35">ACC01</text>
+<line x1="151.8" y1="220.0" x2="151.8" y2="298.0" stroke="#e3e8e4"/>
+<line x1="226.2" y1="220.0" x2="226.2" y2="298.0" stroke="#e3e8e4"/>
+<line x1="334.5" y1="220.0" x2="334.5" y2="298.0" stroke="#e3e8e4"/>
+<line x1="417.5" y1="220.0" x2="417.5" y2="298.0" stroke="#e3e8e4"/>
+<line x1="537.0" y1="220.0" x2="537.0" y2="298.0" stroke="#e3e8e4"/>
+<line x1="655.0" y1="220.0" x2="655.0" y2="298.0" stroke="#e3e8e4"/>
+<line x1="774.5" y1="220.0" x2="774.5" y2="298.0" stroke="#e3e8e4"/>
+<rect x="248.3" y="342.0" width="419.9" height="97.0" fill="#fff6ef" stroke="#d15b2a" stroke-width="1.4" rx="7"/>
+<text x="262.3" y="366.0" font-size="13" font-weight="700" fill="#a8431a">service.mapping_1t</text>
+<text x="262.3" y="388.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">1. 6601.01 只命中 R01 → ACC05</text>
+<text x="262.3" y="405.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">2. 6601.02 同时命中 R01、R02，priority 大的 R02 生效 → ACC05.01</text>
+<text x="262.3" y="422.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">3. 6001 命中 R03，keep_row=否 → 该行被剔除</text>
+<text x="111.6" y="497.0" font-size="13" font-weight="700" fill="#17212b">输出结果</text>
+<rect x="111.6" y="505.0" width="693.2" height="80.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="111.6" y="505.0" width="88.5" height="28" fill="#3d5257" rx="3"/>
+<text x="121.6" y="523.5" font-size="12.5" font-weight="700" fill="#ffffff">s_account</text>
+<rect x="200.1" y="505.0" width="67.5" height="28" fill="#3d5257"/>
+<text x="210.1" y="523.5" font-size="12.5" font-weight="700" fill="#ffffff">s_dept</text>
+<rect x="267.6" y="505.0" width="73.2" height="28" fill="#3d5257"/>
+<text x="277.6" y="523.5" font-size="12.5" font-weight="700" fill="#ffffff">m_value</text>
+<rect x="340.9" y="505.0" width="83.0" height="28" fill="#2f7a4b"/>
+<text x="350.9" y="523.5" font-size="12.5" font-weight="700" fill="#ffffff">keep_row</text>
+<rect x="423.9" y="505.0" width="88.5" height="28" fill="#2f7a4b"/>
+<text x="433.9" y="523.5" font-size="12.5" font-weight="700" fill="#ffffff">d_account</text>
+<rect x="512.4" y="505.0" width="143.5" height="28" fill="#2f7a4b"/>
+<text x="522.4" y="523.5" font-size="12.5" font-weight="700" fill="#ffffff">map_trc_keep_row</text>
+<rect x="655.9" y="505.0" width="149.0" height="28" fill="#2f7a4b" rx="3"/>
+<text x="665.9" y="523.5" font-size="12.5" font-weight="700" fill="#ffffff">map_trc_d_account</text>
+<text x="121.6" y="550.5" font-size="12.5" fill="#1f2a33">6601.01</text>
+<text x="210.1" y="550.5" font-size="12.5" fill="#1f2a33">D01</text>
+<text x="277.6" y="550.5" font-size="12.5" fill="#1f2a33">50</text>
+<rect x="341.4" y="533.5" width="82.0" height="25" fill="#e2f3e7"/>
+<text x="350.9" y="550.5" font-size="12.5" fill="#1d5e35">是</text>
+<rect x="424.4" y="533.5" width="87.5" height="25" fill="#e2f3e7"/>
+<text x="433.9" y="550.5" font-size="12.5" fill="#1d5e35">ACC05</text>
+<rect x="512.9" y="533.5" width="142.5" height="25" fill="#e2f3e7"/>
+<text x="522.4" y="550.5" font-size="12.5" fill="#1d5e35">R01</text>
+<rect x="656.4" y="533.5" width="148.0" height="25" fill="#e2f3e7"/>
+<text x="665.9" y="550.5" font-size="12.5" fill="#1d5e35">R01</text>
+<line x1="111.6" y1="559.0" x2="804.9" y2="559.0" stroke="#e3e8e4"/>
+<text x="121.6" y="576.5" font-size="12.5" fill="#1f2a33">6601.02</text>
+<text x="210.1" y="576.5" font-size="12.5" fill="#1f2a33">D02</text>
+<text x="277.6" y="576.5" font-size="12.5" fill="#1f2a33">30</text>
+<rect x="341.4" y="559.5" width="82.0" height="25" fill="#e2f3e7"/>
+<text x="350.9" y="576.5" font-size="12.5" fill="#1d5e35">是</text>
+<rect x="424.4" y="559.5" width="87.5" height="25" fill="#e2f3e7"/>
+<text x="433.9" y="576.5" font-size="12.5" fill="#1d5e35">ACC05.01</text>
+<rect x="512.9" y="559.5" width="142.5" height="25" fill="#e2f3e7"/>
+<text x="522.4" y="576.5" font-size="12.5" fill="#1d5e35">R01-&gt;R02</text>
+<rect x="656.4" y="559.5" width="148.0" height="25" fill="#e2f3e7"/>
+<text x="665.9" y="576.5" font-size="12.5" fill="#1d5e35">R01-&gt;R02</text>
+<line x1="200.1" y1="533.0" x2="200.1" y2="585.0" stroke="#e3e8e4"/>
+<line x1="267.6" y1="533.0" x2="267.6" y2="585.0" stroke="#e3e8e4"/>
+<line x1="340.9" y1="533.0" x2="340.9" y2="585.0" stroke="#e3e8e4"/>
+<line x1="423.9" y1="533.0" x2="423.9" y2="585.0" stroke="#e3e8e4"/>
+<line x1="512.4" y1="533.0" x2="512.4" y2="585.0" stroke="#e3e8e4"/>
+<line x1="655.9" y1="533.0" x2="655.9" y2="585.0" stroke="#e3e8e4"/>
+<rect x="24.0" y="600.0" width="14" height="14" fill="#e2f3e7" stroke="#2f7a4b" rx="2"/>
+<text x="44.0" y="611.0" font-size="12" fill="#5d6975">新增 / 写入的数据</text>
+<rect x="164.9" y="600.0" width="14" height="14" fill="#f6e9e8" stroke="#a7a2a1" rx="2"/>
+<text x="184.9" y="611.0" font-size="12" fill="#5d6975">被删除或剔除的行</text>
+<rect x="302.9" y="600.0" width="14" height="14" fill="#e5effa" stroke="#2f6390" rx="2"/>
+<text x="322.9" y="611.0" font-size="12" fill="#5d6975">参与匹配 / 命中的数据</text>
+<text x="24" y="635.0" font-size="12" fill="#5d6975">map_trc_* 记录每行依次命中的规则编码（如 R01-&gt;R02），用于追溯。</text>
+</svg>

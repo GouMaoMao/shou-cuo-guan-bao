@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="682" height="559" viewBox="0 0 682 559" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d15b2a"/></marker></defs>
+<rect x="0.5" y="0.5" width="681" height="558" fill="#fbfcfa" stroke="#d7ddd8" rx="8"/>
+<path d="M138.9,156.0 C138.9,176.0 341.1,176.0 341.1,196.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M474.0,182.0 C474.0,189.0 341.1,189.0 341.1,196.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M341.1,357.0 C341.1,375.0 341.1,375.0 341.1,393.0" fill="none" stroke="#d15b2a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="24.0" y="64.0" font-size="13" font-weight="700" fill="#17212b">输入数据</text>
+<rect x="24.0" y="72.0" width="229.8" height="80.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="24.0" y="72.0" width="68.0" height="28" fill="#2f6390" rx="3"/>
+<text x="34.0" y="90.5" font-size="12.5" font-weight="700" fill="#ffffff">d_dept</text>
+<rect x="92.0" y="72.0" width="88.5" height="28" fill="#2f6390"/>
+<text x="102.0" y="90.5" font-size="12.5" font-weight="700" fill="#ffffff">d_account</text>
+<rect x="180.5" y="72.0" width="73.2" height="28" fill="#3d5257" rx="3"/>
+<text x="190.5" y="90.5" font-size="12.5" font-weight="700" fill="#ffffff">m_value</text>
+<rect x="24.5" y="100.5" width="67.0" height="25" fill="#e5effa"/>
+<text x="34.0" y="117.5" font-size="12.5" fill="#1d4d7a">DEPT01</text>
+<rect x="92.5" y="100.5" width="87.5" height="25" fill="#e5effa"/>
+<text x="102.0" y="117.5" font-size="12.5" fill="#1d4d7a">ACC05.01</text>
+<text x="190.5" y="117.5" font-size="12.5" fill="#1f2a33">10</text>
+<line x1="24.0" y1="126.0" x2="253.8" y2="126.0" stroke="#e3e8e4"/>
+<rect x="24.5" y="126.5" width="67.0" height="25" fill="#e5effa"/>
+<text x="34.0" y="143.5" font-size="12.5" fill="#1d4d7a">DEPT05</text>
+<rect x="92.5" y="126.5" width="87.5" height="25" fill="#e5effa"/>
+<text x="102.0" y="143.5" font-size="12.5" fill="#1d4d7a">ACC05.02</text>
+<text x="190.5" y="143.5" font-size="12.5" fill="#1f2a33">20</text>
+<line x1="92.0" y1="100.0" x2="92.0" y2="152.0" stroke="#e3e8e4"/>
+<line x1="180.5" y1="100.0" x2="180.5" y2="152.0" stroke="#e3e8e4"/>
+<text x="289.8" y="38.0" font-size="13" font-weight="700" fill="#17212b">维度元数据</text>
+<rect x="289.8" y="46.0" width="368.5" height="132.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="289.8" y="46.0" width="84.5" height="28" fill="#3d5257" rx="3"/>
+<text x="299.8" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">dimension</text>
+<rect x="374.2" y="46.0" width="108.2" height="28" fill="#3d5257"/>
+<text x="384.2" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">element_code</text>
+<rect x="482.5" y="46.0" width="109.8" height="28" fill="#2f6390"/>
+<text x="492.5" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">element_name</text>
+<rect x="592.2" y="46.0" width="66.0" height="28" fill="#2f6390" rx="3"/>
+<text x="602.2" y="64.5" font-size="12.5" font-weight="700" fill="#ffffff">parent</text>
+<text x="299.8" y="91.5" font-size="12.5" fill="#1f2a33">d_dept</text>
+<text x="384.2" y="91.5" font-size="12.5" fill="#1f2a33">DEPT01</text>
+<rect x="483.0" y="74.5" width="108.8" height="25" fill="#e5effa"/>
+<text x="492.5" y="91.5" font-size="12.5" fill="#1d4d7a">前台</text>
+<rect x="592.8" y="74.5" width="65.0" height="25" fill="#e5effa"/>
+<text x="602.2" y="91.5" font-size="12.5" fill="#a3abaf" font-style="italic">空</text>
+<line x1="289.8" y1="100.0" x2="658.2" y2="100.0" stroke="#e3e8e4"/>
+<text x="299.8" y="117.5" font-size="12.5" fill="#1f2a33">d_dept</text>
+<text x="384.2" y="117.5" font-size="12.5" fill="#1f2a33">DEPT05</text>
+<rect x="483.0" y="100.5" width="108.8" height="25" fill="#e5effa"/>
+<text x="492.5" y="117.5" font-size="12.5" fill="#1d4d7a">后台</text>
+<rect x="592.8" y="100.5" width="65.0" height="25" fill="#e5effa"/>
+<text x="602.2" y="117.5" font-size="12.5" fill="#a3abaf" font-style="italic">空</text>
+<line x1="289.8" y1="126.0" x2="658.2" y2="126.0" stroke="#e3e8e4"/>
+<text x="299.8" y="143.5" font-size="12.5" fill="#1f2a33">d_account</text>
+<text x="384.2" y="143.5" font-size="12.5" fill="#1f2a33">ACC05.01</text>
+<rect x="483.0" y="126.5" width="108.8" height="25" fill="#e5effa"/>
+<text x="492.5" y="143.5" font-size="12.5" fill="#1d4d7a">办公费</text>
+<rect x="592.8" y="126.5" width="65.0" height="25" fill="#e5effa"/>
+<text x="602.2" y="143.5" font-size="12.5" fill="#1d4d7a">ACC05</text>
+<line x1="289.8" y1="152.0" x2="658.2" y2="152.0" stroke="#e3e8e4"/>
+<text x="299.8" y="169.5" font-size="12.5" fill="#1f2a33">d_account</text>
+<text x="384.2" y="169.5" font-size="12.5" fill="#1f2a33">ACC05.02</text>
+<rect x="483.0" y="152.5" width="108.8" height="25" fill="#e5effa"/>
+<text x="492.5" y="169.5" font-size="12.5" fill="#1d4d7a">差旅费</text>
+<rect x="592.8" y="152.5" width="65.0" height="25" fill="#e5effa"/>
+<text x="602.2" y="169.5" font-size="12.5" fill="#1d4d7a">ACC05</text>
+<line x1="374.2" y1="74.0" x2="374.2" y2="178.0" stroke="#e3e8e4"/>
+<line x1="482.5" y1="74.0" x2="482.5" y2="178.0" stroke="#e3e8e4"/>
+<line x1="592.2" y1="74.0" x2="592.2" y2="178.0" stroke="#e3e8e4"/>
+<rect x="127.5" y="222.0" width="427.3" height="131.0" fill="#fff6ef" stroke="#d15b2a" stroke-width="1.4" rx="7"/>
+<text x="141.5" y="246.0" font-size="13" font-weight="700" fill="#a8431a">service.merge_dims_attribute</text>
+<text x="141.5" y="268.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">relations: {&quot;d_dept&quot;: {&quot;dimension&quot;: &quot;d_dept&quot;,</text>
+<text x="141.5" y="285.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">              &quot;attributes&quot;: {&quot;element_name&quot;: &quot;d_dept_name&quot;}},</text>
+<text x="141.5" y="302.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">            &quot;d_account&quot;: {&quot;dimension&quot;: &quot;d_account&quot;,</text>
+<text x="141.5" y="319.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">              &quot;attributes&quot;: {&quot;element_name&quot;: &quot;d_account_name&quot;,</text>
+<text x="141.5" y="336.0" font-size="11.5" font-family="Consolas,'Cascadia Mono','Microsoft YaHei',monospace" fill="#3b2a20" xml:space="preserve">                             &quot;parent&quot;: &quot;d_account_parent&quot;}}}</text>
+<text x="40.8" y="411.0" font-size="13" font-weight="700" fill="#17212b">输出结果：行数不变，追加属性列</text>
+<rect x="40.8" y="419.0" width="600.8" height="80.0" fill="#ffffff" stroke="#b9c3be" rx="3"/>
+<rect x="40.8" y="419.0" width="68.0" height="28" fill="#3d5257" rx="3"/>
+<text x="50.8" y="437.5" font-size="12.5" font-weight="700" fill="#ffffff">d_dept</text>
+<rect x="108.8" y="419.0" width="88.5" height="28" fill="#3d5257"/>
+<text x="118.8" y="437.5" font-size="12.5" font-weight="700" fill="#ffffff">d_account</text>
+<rect x="197.2" y="419.0" width="73.2" height="28" fill="#3d5257"/>
+<text x="207.2" y="437.5" font-size="12.5" font-weight="700" fill="#ffffff">m_value</text>
+<rect x="270.5" y="419.0" width="105.5" height="28" fill="#2f7a4b"/>
+<text x="280.5" y="437.5" font-size="12.5" font-weight="700" fill="#ffffff">d_dept_name</text>
+<rect x="376.0" y="419.0" width="126.5" height="28" fill="#2f7a4b"/>
+<text x="386.0" y="437.5" font-size="12.5" font-weight="700" fill="#ffffff">d_account_name</text>
+<rect x="502.5" y="419.0" width="139.0" height="28" fill="#2f7a4b" rx="3"/>
+<text x="512.5" y="437.5" font-size="12.5" font-weight="700" fill="#ffffff">d_account_parent</text>
+<text x="50.8" y="464.5" font-size="12.5" fill="#1f2a33">DEPT01</text>
+<text x="118.8" y="464.5" font-size="12.5" fill="#1f2a33">ACC05.01</text>
+<text x="207.2" y="464.5" font-size="12.5" fill="#1f2a33">10</text>
+<rect x="271.0" y="447.5" width="104.5" height="25" fill="#e2f3e7"/>
+<text x="280.5" y="464.5" font-size="12.5" fill="#1d5e35">前台</text>
+<rect x="376.5" y="447.5" width="125.5" height="25" fill="#e2f3e7"/>
+<text x="386.0" y="464.5" font-size="12.5" fill="#1d5e35">办公费</text>
+<rect x="503.0" y="447.5" width="138.0" height="25" fill="#e2f3e7"/>
+<text x="512.5" y="464.5" font-size="12.5" fill="#1d5e35">ACC05</text>
+<line x1="40.8" y1="473.0" x2="641.5" y2="473.0" stroke="#e3e8e4"/>
+<text x="50.8" y="490.5" font-size="12.5" fill="#1f2a33">DEPT05</text>
+<text x="118.8" y="490.5" font-size="12.5" fill="#1f2a33">ACC05.02</text>
+<text x="207.2" y="490.5" font-size="12.5" fill="#1f2a33">20</text>
+<rect x="271.0" y="473.5" width="104.5" height="25" fill="#e2f3e7"/>
+<text x="280.5" y="490.5" font-size="12.5" fill="#1d5e35">后台</text>
+<rect x="376.5" y="473.5" width="125.5" height="25" fill="#e2f3e7"/>
+<text x="386.0" y="490.5" font-size="12.5" fill="#1d5e35">差旅费</text>
+<rect x="503.0" y="473.5" width="138.0" height="25" fill="#e2f3e7"/>
+<text x="512.5" y="490.5" font-size="12.5" fill="#1d5e35">ACC05</text>
+<line x1="108.8" y1="447.0" x2="108.8" y2="499.0" stroke="#e3e8e4"/>
+<line x1="197.2" y1="447.0" x2="197.2" y2="499.0" stroke="#e3e8e4"/>
+<line x1="270.5" y1="447.0" x2="270.5" y2="499.0" stroke="#e3e8e4"/>
+<line x1="376.0" y1="447.0" x2="376.0" y2="499.0" stroke="#e3e8e4"/>
+<line x1="502.5" y1="447.0" x2="502.5" y2="499.0" stroke="#e3e8e4"/>
+<rect x="24.0" y="514.0" width="14" height="14" fill="#e2f3e7" stroke="#2f7a4b" rx="2"/>
+<text x="44.0" y="525.0" font-size="12" fill="#5d6975">新增 / 写入的数据</text>
+<rect x="164.9" y="514.0" width="14" height="14" fill="#e5effa" stroke="#2f6390" rx="2"/>
+<text x="184.9" y="525.0" font-size="12" fill="#5d6975">参与匹配 / 命中的数据</text>
+</svg>

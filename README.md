@@ -18,14 +18,15 @@
 ### 下载程序
 
 从 [GitHub Releases](https://github.com/GouMaoMao/shou-cuo-guan-bao/releases/latest) 下载最新的
-`shou-cuo-guan-bao-v<版本号>.exe`。它是一个独立文件，无需安装、无需解压，双击即可打开。
+`shou-cuo-guan-bao-v<版本号>.exe`。
+> 它是一个独立文件，无需安装、无需解压，双击即可打开。
 
 ### 体验 Demo
 
 第一次使用，建议跟随 [Demo：一家项目制公司的 8 月损益管报](Demo/README.md) 动手运行。
-Demo 提供原始数据和配置好的参数表，演示映射、手工补录、校验和费用分摊。
+> Demo 提供原始数据和配置好的参数表，演示映射、手工补录、校验和费用分摊。
 
 ## 其他文档
 
-- [用户手册](src/shou_cuo_guan_bao/ui/user_guide.html)：全部功能的参数、示例和常见问题，也可在程序界面点击“使用说明”打开。
+- [使用手册](docs/user-guide.md)：系统学习调度表写法和全部功能，每个功能配有处理前后示意图；也可在程序界面点击“使用说明”打开。
 - [开发与发布](docs/development.md)：源码运行、技术框架、构建与发布，面向开发者。
