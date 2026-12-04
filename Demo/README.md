@@ -22,7 +22,6 @@
 - [4. 看懂结果](#4-看懂结果)
 - [5. 数据处理逻辑](#5-数据处理逻辑)
 
-先了解目标、跑通示例并尝试修改，再看结果；想深入时，继续阅读配置说明。
 
 ## 1. 背景介绍
 
@@ -42,7 +41,10 @@
 
 ### 2.1 准备文件
 
-1. 下载本仓库（`git clone` 或在 GitHub 页面点击 **Code → Download ZIP**），找到 `Demo` 目录。
+1. 下载本仓库（在 GitHub 页面点击 **Code → Download ZIP**），找到 `Demo` 目录。
+
+<img src="images/08_downcode.jpg" alt="说明" width="20%">
+
 2. 从 [GitHub Releases](https://github.com/GouMaoMao/shou-cuo-guan-bao/releases/latest) 下载最新的
    `shou-cuo-guan-bao-v<版本号>.exe`，**放到 `Demo` 目录下**。
 
