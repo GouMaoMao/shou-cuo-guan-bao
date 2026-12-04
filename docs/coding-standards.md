@@ -17,11 +17,12 @@
 源码位于 `src/shou_cuo_guan_bao/`，按以下职责组织：
 
 - `utils/`：无业务含义、可复用的数据处理、文件交互和调度工具。
-- `service/`：面向调度表的业务处理函数，可调用 `utils`，不得导入 `ui`。
-- `ui/`：用户界面，可调用 `service`，也可直接使用 `utils` 的读表和调度能力。
+- `service/`：面向调度表的业务处理函数，可调用 `utils`，不得导入 `ui` 或应用更新模块。
+- `ui/`：前端中立容器，包初始化不导入具体前端；当前 Textual 界面和显式模块入口位于 `ui/textual/`，可调用 `service`，也可直接使用 `utils` 的读表和调度能力。
+- `update_checker.py`：应用级更新策略，定义项目仓库、请求标识和 `.exe` 优先规则，委托 `utils/io_github_release.py` 完成通用请求与解析，不依赖 UI 或财务 `service`。
 - 根目录 `tests/unit/`、`tests/integration/`：分别组织单元测试与集成测试。
 
-静态依赖遵循由界面到业务再到底层工具的分层原则：`utils` 不得静态导入 `service` 或 `ui`，不在底层工具中加入具体业务依赖。
+静态依赖遵循由界面到业务再到底层工具的分层原则：`utils` 不得静态导入 `service`、`ui` 或应用更新模块，不在底层工具中加入具体业务依赖。更新检查方向为 `ui/textual → update_checker → utils/io_github_release`；通用工具不硬编码项目仓库或 Windows 下载策略，`UpdateInfo` 仅在工具层定义。
 
 运行时调度不等同于静态依赖：UI 调用 `utils/function_runner.py`，后者根据配置动态解析并执行包内函数，调度步骤应使用 `service` 函数。这是现有调度机制，不属于上述禁止的静态反向导入；架构检查应区分这两者。
 
@@ -114,7 +115,7 @@ test_unpivot_df_with_empty_dataframe
 
 代码提交前应通过以上检查。Ruff 检查范围为仓库，Pyright 的显式范围为 `src` 和 `tests`，具体配置以 `pyproject.toml` 为准。涉及输入转换、分摊或汇总时，应补充正常值、空值和非法值测试。
 
-当前 Git 跟踪的测试仅有 `tests/unit/test_release.py`，忽略规则未放行其他业务测试；本地可能存在额外测试，但新克隆不会自动获得它们。验证时应说明实际测试范围，不能将本地测试通过视为仓库已交付完整业务覆盖。测试入库与 CI 建设属于[路线图候选](roadmap.md#4-架构测试与-ci)，不因本文说明而自动完成。
+当前测试白名单包含 `tests/unit/` 下的 `test_release.py`、`test_textual_app.py`、`test_update_checker.py`、`test_io_github_release.py` 和 `test_ui_architecture.py`，覆盖发布、Textual 界面、更新策略、通用 Release 工具和相关架构边界。其他业务测试仍未放行；本地可能存在额外测试，但新克隆不会自动获得它们。验证时应说明实际测试范围，不能将本地测试通过视为仓库已交付完整业务覆盖。其余测试入库与 CI 建设仍属于[路线图候选](roadmap.md#4-架构测试与-ci)。
 
 ## 11. 规范维护
 

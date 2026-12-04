@@ -62,7 +62,7 @@ conda create --prefix .venv python=3.12 pip -y
 通过 Python 模块启动与 EXE 版本相同的调度界面：
 
 ```powershell
-.\.venv\python.exe -m shou_cuo_guan_bao.ui
+.\.venv\python.exe -m shou_cuo_guan_bao.ui.textual
 ```
 
 源码方式和 EXE 方式使用相同的调度表、功能参数和执行流程。本项目的解释器位于
@@ -83,9 +83,10 @@ conda create --prefix .venv python=3.12 pip -y
 
 项目采用 `src` 布局：
 
-- `src/shou_cuo_guan_bao/ui`：调度界面，“使用说明”按钮打开 GitHub 上的[使用手册](user-guide.md)；
+- `src/shou_cuo_guan_bao/ui`：多前端容器，不隐式加载具体界面；当前 Textual 调度界面及模块入口位于 `ui/textual`，“... → 使用说明”菜单项打开 GitHub 上的[使用手册](user-guide.md)；
+- `src/shou_cuo_guan_bao/update_checker.py`：本项目的 GitHub 仓库、请求标识和 Windows 下载资产优先策略；
 - `src/shou_cuo_guan_bao/service`：面向财务场景的处理步骤；
-- `src/shou_cuo_guan_bao/utils`：通用 DataFrame、文件读写和调度执行工具。
+- `src/shou_cuo_guan_bao/utils`：通用 DataFrame、文件读写、GitHub Release 检查和调度执行工具。
 
 分层约束与运行时调度的区别见[编码规范](coding-standards.md#2-目录职责)。
 

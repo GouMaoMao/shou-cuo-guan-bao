@@ -11,9 +11,6 @@ from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlparse
 
-GITHUB_REPO = "GouMaoMao/shou-cuo-guan-bao"
-LATEST_RELEASE_API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
-DEFAULT_RELEASE_PAGE_URL = f"https://github.com/{GITHUB_REPO}/releases"
 _VERSION_PATTERN = re.compile(r"^[vV]?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 _REQUEST_TIMEOUT_SECONDS = 5.0
 
@@ -49,11 +46,14 @@ def parse_semver(value: str) -> tuple[int, int, int] | None:
 def extract_update_info(
     payload: Mapping[str, Any],
     current_version: str,
+    *,
+    release_page_url: str,
+    preferred_asset_suffix: str | None = None,
 ) -> UpdateInfo | None:
     """从 GitHub Release API 响应字典中提取可用更新信息。
 
     功能：校验响应是否为高于当前版本的正式版 Release，并挑选最佳下载链接。
-    输入数据：GitHub ``releases/latest`` JSON 字典与当前应用版本号。
+    输入数据：Release JSON、当前版本、后备页面 URL 和可选的优先资产后缀。
     输出结果：存在新版本时返回 ``UpdateInfo``，否则返回 ``None``。
     """
     current_tuple = parse_semver(current_version)
@@ -76,9 +76,11 @@ def extract_update_info(
     release_url = (
         raw_html_url
         if isinstance(raw_html_url, str) and _is_safe_http_url(raw_html_url)
-        else DEFAULT_RELEASE_PAGE_URL
+        else release_page_url
     )
-    download_url = _select_asset_download_url(payload.get("assets")) or release_url
+    download_url = (
+        _select_asset_download_url(payload.get("assets"), preferred_asset_suffix) or release_url
+    )
     return UpdateInfo(
         latest_version=latest_version,
         download_url=download_url,
@@ -89,13 +91,16 @@ def extract_update_info(
 def check_latest_release(
     current_version: str,
     *,
-    api_url: str = LATEST_RELEASE_API_URL,
+    api_url: str,
+    release_page_url: str,
+    user_agent: str,
     timeout: float = _REQUEST_TIMEOUT_SECONDS,
+    preferred_asset_suffix: str | None = None,
 ) -> UpdateInfo | None:
     """检查 GitHub 最新正式 Release 是否有高于当前版本的更新。
 
     功能：向 GitHub Releases API 发起只读请求并对比当前版本；断网、超时、仓库未公开或限流时静默返回 ``None``。
-    输入数据：当前版本号字符串，以及可选的 API 地址和超时秒数。
+    输入数据：当前版本、API 和后备页面 URL、请求标识、超时及可选优先资产后缀。
     输出结果：存在新版本时返回 ``UpdateInfo``，无更新或请求异常时返回 ``None``。
     """
     if parse_semver(current_version) is None:
@@ -107,7 +112,7 @@ def check_latest_release(
         api_url,
         headers={
             "Accept": "application/vnd.github+json",
-            "User-Agent": f"fin-config-calc/{current_version}",
+            "User-Agent": user_agent,
         },
         method="GET",
     )
@@ -120,10 +125,15 @@ def check_latest_release(
 
     if not isinstance(payload, dict):
         return None
-    return extract_update_info(payload, current_version)
+    return extract_update_info(
+        payload,
+        current_version,
+        release_page_url=release_page_url,
+        preferred_asset_suffix=preferred_asset_suffix,
+    )
 
 
-def _select_asset_download_url(assets: object) -> str | None:
+def _select_asset_download_url(assets: object, preferred_asset_suffix: str | None) -> str | None:
     if not isinstance(assets, list):
         return None
 
@@ -136,7 +146,7 @@ def _select_asset_download_url(assets: object) -> str | None:
             continue
         raw_name = asset.get("name")
         name = raw_name.lower() if isinstance(raw_name, str) else raw_url.lower()
-        if name.endswith(".exe"):
+        if preferred_asset_suffix and name.endswith(preferred_asset_suffix.lower()):
             return raw_url
         if fallback_url is None:
             fallback_url = raw_url

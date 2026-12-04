@@ -14,11 +14,13 @@ tests/*
 !tests/unit/
 tests/unit/*
 !tests/unit/test_release.py
+!tests/unit/test_textual_app.py
+!tests/unit/test_update_checker.py
+!tests/unit/test_io_github_release.py
+!tests/unit/test_ui_architecture.py
 *.egg-info/
 /config.py
 
 .kilo/
 
 docs/excel/
-
-tests/

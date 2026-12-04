@@ -18,7 +18,7 @@ required_dlls = [
 binary_files = [(str(dll_path), ".") for dll_path in required_dlls]
 
 analysis = Analysis(
-    ["src/shou_cuo_guan_bao/ui/__main__.py"],
+    ["src/shou_cuo_guan_bao/ui/textual/__main__.py"],
     pathex=["src"],
     binaries=binary_files,
     datas=data_files,

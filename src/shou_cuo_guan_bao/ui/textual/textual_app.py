@@ -21,13 +21,25 @@ from textual import work
 from textual.app import App, ComposeResult
 from textual.binding import BindingType
 from textual.containers import Horizontal, Vertical, VerticalScroll
+from textual.events import Click
+from textual.renderables.bar import Bar
 from textual.screen import ModalScreen
 from textual.theme import Theme
-from textual.widgets import Button, DataTable, Input, Label, ProgressBar, RichLog, Static
+from textual.widgets import (
+    Button,
+    DataTable,
+    Input,
+    Label,
+    OptionList,
+    ProgressBar,
+    RichLog,
+    Static,
+)
+from textual.widgets.option_list import Option
 from textual.worker import Worker, WorkerState
 
 from shou_cuo_guan_bao import __version__
-from shou_cuo_guan_bao.ui.update_checker import GITHUB_REPO, UpdateInfo, check_latest_release
+from shou_cuo_guan_bao.update_checker import GITHUB_REPO, check_latest_release
 from shou_cuo_guan_bao.utils import (
     ExecutionProgress,
     FunctionPreview,
@@ -35,6 +47,7 @@ from shou_cuo_guan_bao.utils import (
     preview_functions,
 )
 from shou_cuo_guan_bao.utils.io_dataframe_excel import read_excel
+from shou_cuo_guan_bao.utils.io_github_release import UpdateInfo
 
 SETTINGS_PATH = Path(os.getenv("LOCALAPPDATA", Path.home())) / "手搓管报" / "ui-settings.json"
 USER_GUIDE_URL = f"https://github.com/{GITHUB_REPO}/blob/main/docs/user-guide.md"
@@ -75,11 +88,60 @@ _LOG_START_STYLE = "#5E6E7A"
 _LOG_DONE_STYLE = "#5F7F62"
 _LOG_DETAIL_INDENT = " " * 20
 _PROGRESS_FUNCTION_WIDTH = 36
+_MENU_OPTIONS = [("使用说明", "help"), ("关于", "about")]
 
 try:
     _APP_VERSION = version("fin-config-calc")
 except PackageNotFoundError:
     _APP_VERSION = __version__ or "开发版"
+
+
+class _BlockBar(Bar):
+    BAR = "█"
+    HALF_BAR_LEFT = "▐"
+    HALF_BAR_RIGHT = "▌"
+
+
+class _ThickProgressBar(ProgressBar):
+    BAR_RENDERABLE = _BlockBar
+
+
+class _MenuScreen(ModalScreen[str]):
+    BINDINGS: ClassVar[list[BindingType]] = [("escape", "dismiss", "关闭菜单")]
+    DEFAULT_CSS = """
+    _MenuScreen {
+        align: right top;
+        background: transparent;
+    }
+
+    #more-options {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        padding: 0;
+        margin: 2 2 0 0;
+        border: round $border-blurred;
+    }
+    """
+
+    def __init__(self, options: list[tuple[str, str]]) -> None:
+        super().__init__()
+        self._options = options
+
+    def compose(self) -> ComposeResult:
+        yield OptionList(
+            *(Option(label, id=action) for label, action in self._options),
+            id="more-options",
+        )
+
+    def on_option_list_option_selected(self, event: OptionList.OptionSelected) -> None:
+        event.stop()
+        self.dismiss(event.option.id)
+
+    def on_click(self, event: Click) -> None:
+        if not self.query_one(OptionList).region.contains(event.screen_x, event.screen_y):
+            event.stop()
+            self.dismiss()
 
 
 class AboutScreen(ModalScreen[None]):
@@ -169,8 +231,13 @@ class ScheduleApp(App[None]):
         text-style: bold;
     }
 
-    #download-update {
-        display: none;
+    #more-menu {
+        min-width: 5;
+        width: 5;
+    }
+
+    #more-menu.has-update {
+        color: $success;
     }
 
     #fields {
@@ -196,10 +263,6 @@ class ScheduleApp(App[None]):
 
     #actions Button {
         margin-right: 2;
-    }
-
-    #actions-spacer {
-        width: 1fr;
     }
 
     #progress, #progress > #bar {
@@ -239,8 +302,7 @@ class ScheduleApp(App[None]):
         with Vertical(id="content"):
             with Horizontal(id="header-bar"):
                 yield Static(f"任务调度控制台  v{_APP_VERSION}", id="title")
-                yield Button("", id="download-update", compact=True, flat=True)
-                yield Button("关于", id="about", compact=True, flat=True)
+                yield Button("...", id="more-menu", compact=True)
             with Horizontal(id="fields"):
                 with Vertical(classes="field-group", id="path-group"):
                     yield Label("调度表路径", classes="field-label")
@@ -256,11 +318,8 @@ class ScheduleApp(App[None]):
                 yield Button("执行调度", id="run", variant="primary", compact=True)
                 yield Button("预览步骤", id="preview", compact=True)
                 yield Button("复制日志", id="copy-log", disabled=True, compact=True)
-                yield Static(id="actions-spacer")
-                yield Button("使用说明", id="help", compact=True)
-                yield Button("退出", id="quit", compact=True)
             yield Static("等待执行", id="status")
-            yield ProgressBar(
+            yield _ThickProgressBar(
                 total=1,
                 show_percentage=False,
                 show_eta=False,
@@ -293,19 +352,21 @@ class ScheduleApp(App[None]):
         """移除当前界面的 Loguru sink，避免日志发往已关闭的控件。"""
         logger.remove(self._loguru_sink_id)
 
-    def on_button_pressed(self, event: Button.Pressed) -> None:
-        """响应执行和退出按钮。"""
-        if event.button.id == "quit":
-            self.exit()
-            return
-        if event.button.id == "help":
+    def _handle_menu_action(self, action: str | None) -> None:
+        if action == "help":
             self._open_user_guide()
-            return
-        if event.button.id == "about":
+        elif action == "about":
             self.push_screen(AboutScreen())
-            return
-        if event.button.id == "download-update":
+        elif action == "download-update":
             self._open_update_download()
+
+    def on_button_pressed(self, event: Button.Pressed) -> None:
+        """响应辅助菜单、执行、预览及复制日志操作。"""
+        if event.button.id == "more-menu":
+            options = [*_MENU_OPTIONS]
+            if self._update_info is not None:
+                options.append((f"下载新版 v{self._update_info.latest_version}", "download-update"))
+            self.push_screen(_MenuScreen(options), self._handle_menu_action)
             return
         if event.button.id == "copy-log":
             self.copy_to_clipboard("\n".join(self._log_entries))
@@ -364,9 +425,9 @@ class ScheduleApp(App[None]):
 
     def _show_update_available(self, update_info: UpdateInfo) -> None:
         self._update_info = update_info
-        button = self.query_one("#download-update", Button)
-        button.label = f"发现新版 v{update_info.latest_version} · 下载最新"
-        button.display = True
+        menu = self.query_one("#more-menu", Button)
+        menu.add_class("has-update")
+        menu.tooltip = f"发现新版 v{update_info.latest_version}，点击展开下载入口"
 
     def _open_update_download(self) -> None:
         if self._update_info is None:

@@ -21,7 +21,7 @@ dependencies = [
 
 # 安装项目后创建命令行入口：运行 fin-config-calc 等同于调用指定模块的 main()。
 [project.scripts]
-fin-config-calc = "shou_cuo_guan_bao.ui.textual_app:main"
+fin-config-calc = "shou_cuo_guan_bao.ui.textual.textual_app:main"
 
 # 可选依赖组：需要哪组工具时再安装，例如 pip install -e ".[dev]"。
 [project.optional-dependencies]
