@@ -6,7 +6,8 @@ __pycache__/
 dist/
 build/
 Demo/*.exe
-Demo/管报明细_所有期间.*
+Demo/*.xlsx
+Demo/*.parquet
 Demo/*/output/
 ~$*
 tests/*
