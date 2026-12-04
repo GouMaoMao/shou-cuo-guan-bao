@@ -44,13 +44,13 @@
 
 1. 下载本仓库（`git clone` 或在 GitHub 页面点击 **Code → Download ZIP**），找到 `Demo` 目录。
 2. 从 [GitHub Releases](https://github.com/GouMaoMao/shou-cuo-guan-bao/releases/latest) 下载最新的
-   `手搓管报-v<版本号>.exe`，**放到 `Demo` 目录下**。
+   `shou-cuo-guan-bao-v<版本号>.exe`，**放到 `Demo` 目录下**。
 
 放好后的目录结构如下：
 
 ```text
 Demo/
-├─ 手搓管报-v<版本号>.exe
+├─ shou-cuo-guan-bao-v<版本号>.exe
 └─ 202608_ACT/
    ├─ input/   4 份原始数据
    └─ param/   损益管报参数.xlsx、分摊因子_ALC01.xlsx
@@ -59,7 +59,7 @@ Demo/
 
 ### 2.2 执行
 
-1. 双击打开 `Demo` 目录下的 `手搓管报.exe`。
+1. 双击打开 `Demo` 目录下的 `shou-cuo-guan-bao-v<版本号>.exe`。
 ![填写调度表路径和名称](images/06_界面_填写参数.png)
 2. 填写：
    - **调度表路径**：`202608_ACT\param\损益管报参数.xlsx`
@@ -71,7 +71,7 @@ Demo/
    - `管报明细_所有期间.xlsx`：同一份数据的Excel版。
 
 > **提示**
-> - 调度表路径支持相对路径和绝对路径，相对路径以 `手搓管报.exe` 所在目录为基准。本 Demo 的调度表 `params` 中也使用了相对路径，因此请务必将`手搓管报.exe` 置于 `Demo` 目录下运行。
+> - 调度表路径支持相对路径和绝对路径，相对路径以程序所在目录为基准。本 Demo 的调度表 `params` 中也使用了相对路径，因此请务必将程序置于 `Demo` 目录下运行。
 > - 执行前请关闭正在打开的输出 Excel，例如 `管报明细_所有期间.xlsx`，否则会提示无法写入。
 
 

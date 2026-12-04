@@ -31,7 +31,7 @@ def test_build_commit_message_includes_version_and_summary() -> None:
 
 def test_build_executable_path_includes_version_suffix(tmp_path: Path) -> None:
     assert build_executable_path("0.2.0", root=tmp_path) == (
-        tmp_path / "dist" / "手搓管报-v0.2.0.exe"
+        tmp_path / "dist" / "shou-cuo-guan-bao-v0.2.0.exe"
     )
 
 

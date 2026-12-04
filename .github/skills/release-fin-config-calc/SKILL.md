@@ -32,7 +32,7 @@ description: "自动发布手搓管报：更新版本、执行检查、提交推
 5. 不要单独修改版本文件、提交、推送或调用 PyInstaller。发布脚本负责按顺序执行这些操作，
    任一步失败都会停止。
 6. 报告发布版本、标签 `v<版本号>`、已推送的提交和分支、生成的独立单文件安装包
-   `dist\手搓管报-v<版本号>.exe` 以及已创建的 GitHub Release。
+   `dist\shou-cuo-guan-bao-v<版本号>.exe` 以及已创建的 GitHub Release。
 
 ## 流程保证
 
@@ -47,7 +47,7 @@ description: "自动发布手搓管报：更新版本、执行检查、提交推
 - 创建标题为 `release v<版本号>: <已确认的类型和中文摘要>` 的提交，包含当前迭代的改动；
 - 推送当前分支；如尚未设置 upstream，则为 `origin` 设置 upstream；
 - 只有推送成功后才构建单文件程序；
-- 验证 `dist\手搓管报-v<版本号>.exe` 存在；
+- 验证 `dist\shou-cuo-guan-bao-v<版本号>.exe` 存在；
 - 调用 `gh release create` 创建 `v<版本号>` GitHub Release 并上传单文件 EXE 安装包。
 
 如果任一步失败，说明具体失败阶段。只有发布命令成功退出且对应版本的单文件 EXE 已生成并上传至 GitHub Release，才能确认发布成功。
@@ -58,4 +58,4 @@ description: "自动发布手搓管报：更新版本、执行检查、提交推
 - 提交前失败时，版本修改会保留在工作区，供诊断使用。
 - 提交或推送后失败时，不要改写 Git 历史。修复构建或上传原因后，从已推送的提交运行文档中说明的
   PyInstaller 命令或 `gh release create`；只有修复需要另一个提交时才使用新版本号。
-- 生成的 `dist\手搓管报-v<版本号>.exe` 为独立单文件程序，可直接单独分发。
+- 生成的 `dist\shou-cuo-guan-bao-v<版本号>.exe` 为独立单文件程序，可直接单独分发。

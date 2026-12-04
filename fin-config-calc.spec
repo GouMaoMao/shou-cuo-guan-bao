@@ -56,7 +56,7 @@ executable = EXE(
     analysis.binaries,
     analysis.datas,
     [],
-    name=f"手搓管报-v{app_version}",
+    name=f"shou-cuo-guan-bao-v{app_version}",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

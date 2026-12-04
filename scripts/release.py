@@ -64,7 +64,7 @@ def build_release_tag(version: str) -> str:
 
 
 def build_executable_path(version: str, root: Path = ROOT) -> Path:
-    return root / "dist" / f"手搓管报-v{version}.exe"
+    return root / "dist" / f"shou-cuo-guan-bao-v{version}.exe"
 
 
 def build_gh_release_command(

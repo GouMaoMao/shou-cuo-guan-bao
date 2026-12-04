@@ -117,13 +117,13 @@ Windows 程序并自动发布 GitHub Release：
 3. 安装项目、开发检查及打包依赖；
 4. 存在测试文件时运行 pytest，然后运行 Ruff 和 Pyright；
 5. 暂存当前迭代的全部变更，以 `release v<版本号>: <摘要>` 提交并推送当前分支；
-6. 使用 PyInstaller 构建单文件程序并确认 `dist\手搓管报-v<版本号>.exe` 已生成；
+6. 使用 PyInstaller 构建单文件程序并确认 `dist\shou-cuo-guan-bao-v<版本号>.exe` 已生成；
 7. 调用 `gh release create` 创建 `v<版本号>` 标签与 GitHub Release，并上传该 EXE 安装包。
 
 `--summary` 必填。项目的人工发布约定是使用英文小写类型前缀，例如 `feat`、`fix`、`style`，冒号后的改动摘要使用中文；脚本本身只校验摘要非空且为单行，不强制校验语言或类型前缀。手动运行时应自行确认摘要。
 
 脚本会暂存全部已跟踪和未跟踪文件，执行前请先用 `git status --short` 确认工作区只包含
-本次迭代应发布的内容。构建成功后生成的 `dist\手搓管报-v<版本号>.exe` 为独立单文件程序，可直接分发给用户。
+本次迭代应发布的内容。构建成功后生成的 `dist\shou-cuo-guan-bao-v<版本号>.exe` 为独立单文件程序，可直接分发给用户。
 
 在 Copilot 中也可以调用项目技能 [release-fin-config-calc](../.github/skills/release-fin-config-calc/SKILL.md)。AI 发布交互步骤由该技能维护；技能会检查待提交文件、补齐版本号并确认提交摘要，再调用同一发布脚本。
 
@@ -144,7 +144,7 @@ Windows 程序并自动发布 GitHub Release：
 构建结果按版本号输出为独立单文件 EXE，例如 0.2.0 版位于：
 
 ```text
-dist\手搓管报-v0.2.0.exe
+dist\shou-cuo-guan-bao-v0.2.0.exe
 ```
 
 版本号唯一来源是 `src\shou_cuo_guan_bao\__init__.py` 中的 `__version__`；修改后需先重新执行
