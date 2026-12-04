@@ -1,6 +1,6 @@
 # 手搓管报编码规范
 
-本文集中维护开发约定和质量检查命令。安装与使用见 [README](../README.md)，未排期的增强候选见[路线图](roadmap.md)；候选方案不属于现行规范。
+本文集中维护开发约定和质量检查命令。使用说明见 [README](../README.md)，源码运行与构建发布见[开发与发布](development.md)，未排期的增强候选见[路线图](roadmap.md)；候选方案不属于现行规范。
 
 ## 1. 技术基线
 
@@ -103,7 +103,7 @@ test_unpivot_df_with_empty_dataframe
 
 ## 10. 质量门禁
 
-完成 [README 中的开发环境安装](../README.md#本地开发)后，在仓库根目录使用项目解释器执行：
+完成[开发环境安装](development.md#本地开发)后，在仓库根目录使用项目解释器执行：
 
 ```powershell
 .\.venv\python.exe -m pytest

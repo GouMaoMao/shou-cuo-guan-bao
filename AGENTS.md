@@ -22,5 +22,6 @@ source for development conventions, dependency boundaries, and
 
 Read other documentation as needed:
 
-- [README](README.md): project scope, installation, usage, and build/release instructions.
+- [README](README.md): end-user introduction, quick start, and usage notes for finance users.
+- [Development](docs/development.md): source setup, technical stack, local development, and build/release instructions.
 - [Roadmap](docs/roadmap.md): optional, unscheduled enhancements, not current capabilities or authorization to implement them.
