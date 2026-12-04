@@ -13,19 +13,21 @@ from collections.abc import Callable, Mapping
 from datetime import datetime
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 from loguru import logger
 from rich.text import Text
 from textual import work
 from textual.app import App, ComposeResult
-from textual.containers import Horizontal, Vertical
+from textual.binding import BindingType
+from textual.containers import Horizontal, Vertical, VerticalScroll
+from textual.screen import ModalScreen
 from textual.theme import Theme
 from textual.widgets import Button, DataTable, Input, Label, ProgressBar, RichLog, Static
 from textual.worker import Worker, WorkerState
 
 from shou_cuo_guan_bao import __version__
-from shou_cuo_guan_bao.ui.update_checker import UpdateInfo, check_latest_release
+from shou_cuo_guan_bao.ui.update_checker import GITHUB_REPO, UpdateInfo, check_latest_release
 from shou_cuo_guan_bao.utils import (
     ExecutionProgress,
     FunctionPreview,
@@ -78,6 +80,69 @@ try:
     _APP_VERSION = version("fin-config-calc")
 except PackageNotFoundError:
     _APP_VERSION = __version__ or "开发版"
+
+
+class AboutScreen(ModalScreen[None]):
+    """展示应用信息的关于页。
+
+    输入数据：应用当前版本号和开源仓库地址。
+    输出结果：显示应用信息，可打开仓库或关闭页面返回调度界面。
+    """
+
+    BINDINGS: ClassVar[list[BindingType]] = [("escape", "dismiss", "返回")]
+    DEFAULT_CSS = """
+    AboutScreen {
+        align: center middle;
+    }
+
+    #about-content {
+        width: 72;
+        max-width: 100%;
+        height: auto;
+        max-height: 100%;
+        padding: 1 2;
+        background: $surface;
+        border: round $border;
+    }
+
+    #about-title {
+        text-style: bold;
+        margin-bottom: 1;
+    }
+
+    #about-actions {
+        height: auto;
+        margin-top: 1;
+    }
+
+    #about-actions Button {
+        margin-right: 2;
+    }
+    """
+
+    def compose(self) -> ComposeResult:
+        """创建版本信息、仓库链接和页面操作控件。"""
+        with VerticalScroll(id="about-content"):
+            yield Static("关于手搓管报", id="about-title")
+            yield Static(f"版本信息：v{_APP_VERSION}", id="about-version")
+            yield Static("开源仓库链接：")
+            yield Static(f"https://github.com/{GITHUB_REPO}", id="about-repository")
+            with Horizontal(id="about-actions"):
+                yield Button("打开开源仓库", id="open-repository", variant="primary", compact=True)
+                yield Button("返回", id="close-about", compact=True)
+
+    def on_button_pressed(self, event: Button.Pressed) -> None:
+        """处理仓库打开及返回操作，浏览器不可用时显示错误提示。"""
+        event.stop()
+        if event.button.id == "close-about":
+            self.dismiss()
+        elif event.button.id == "open-repository":
+            try:
+                opened = webbrowser.open(f"https://github.com/{GITHUB_REPO}")
+            except webbrowser.Error:
+                opened = False
+            if not opened:
+                self.notify("无法使用默认浏览器打开开源仓库", severity="error")
 
 
 class ScheduleApp(App[None]):
@@ -175,6 +240,7 @@ class ScheduleApp(App[None]):
             with Horizontal(id="header-bar"):
                 yield Static(f"任务调度控制台  v{_APP_VERSION}", id="title")
                 yield Button("", id="download-update", compact=True, flat=True)
+                yield Button("关于", id="about", compact=True, flat=True)
             with Horizontal(id="fields"):
                 with Vertical(classes="field-group", id="path-group"):
                     yield Label("调度表路径", classes="field-label")
@@ -234,6 +300,9 @@ class ScheduleApp(App[None]):
             return
         if event.button.id == "help":
             self._open_user_guide()
+            return
+        if event.button.id == "about":
+            self.push_screen(AboutScreen())
             return
         if event.button.id == "download-update":
             self._open_update_download()
